@@ -1,8 +1,19 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/ux-css` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.6.2-alpha - 2026-12-11
+
+### Fixed
+
+- `css/layers/base.css`: reduced motion, under `prefers-reduced-motion: reduce` or below `data-motion="reduce"`, reaches
+  the pseudo-elements of a view transition, `::view-transition-group(*)`, `::view-transition-old(*)` and
+  `::view-transition-new(*)`, of the root or of a scoped transition, and stops a scroll-driven animation, put back on
+  the document timeline by `animation-timeline: auto`: its duration of 0.01ms was spread over the whole scroll range.
 
 ## 0.6.1-alpha - 2026-11-26
 
