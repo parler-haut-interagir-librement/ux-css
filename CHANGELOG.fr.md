@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8f2800d8cc7afa7fe0dcfd31718cf87aa1daa29bf81b0423271b9de3067f64f0 -->
+<!-- phil-dev source-sha256=923430c00ab1d03527a5eb0aed789753f2ba452be4ec22ded6289813b9193c42 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/ux-css` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.7.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `css/layers/components.css` : le résumé des erreurs, `isErrorSummary`, les erreurs d'un formulaire réunies au-dessus
+  de lui dans la tonalité du danger, quelle que soit la classe de tonalité qu'il porte, son anneau de focus sur `:focus`
+  puisqu'un script lui donne le focus, et son titre, `isErrorSummaryTitle`, au-dessus de la liste de ses liens.
+
+### Modifié
+
+- Le README montre le badge OpenSSF Scorecard.
+- `doc/elements.md` : les listes sans puces. Safari, avec VoiceOver, cesse d'annoncer une liste dont les puces sont
+  retirées, sauf si elle est dans un `nav` ou porte un rôle : la page nomme le rôle que veut chaque composant qui retire
+  les puces d'un `ul` ou d'un `ol`, `role="list"` ou celui de son widget. Les exemples de `doc/components.md` la
+  suivent, le menu déroulant et un nouvel exemple de l'étapier, et un test vérifie les deux contre
+  `css/layers/components.css`.
 
 ## 0.6.2-alpha - 2026-12-11
 
