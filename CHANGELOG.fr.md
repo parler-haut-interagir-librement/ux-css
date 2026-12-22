@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=923430c00ab1d03527a5eb0aed789753f2ba452be4ec22ded6289813b9193c42 -->
+<!-- phil-dev source-sha256=30ec31bb3ff576e6742cd87c21cf6f6389eceb35834a005462900bcdca049ea1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,52 @@
 Tous les changements notables de `phil/ux-css` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.8.0-alpha - 2026-12-22
+
+### Ajouté
+
+- `css/families/` : 25 familles de plus, une feuille chacune, qu'un site importe au besoin — les familles de Tailwind
+  CSS sauf les six que la palette a déjà, qui gardent leurs teintes, et `brown`, `camo`, `choco`, `jungle` et `sand`
+  d'Open Props. Chacune a les treize tons de la palette, numérotés selon leur clarté OKLCH, dans sRGB, et tient la règle
+  de contraste avec la palette et toutes les autres familles ; la teinte et le chroma suivent sa source, créditée dans
+  la feuille (licence MIT). Copiées dans `dist/families/` par `bin/build.php`.
+- `css/social.css` : les couleurs des marques, `--phil-social-<genre>` pour chaque genre international d'adresse de
+  `phil/url`, d'après Open Props, Simple Icons pour Instagram (`#FF0069`) et la charte de chaque plateforme ; un élément
+  marqué `data-url-type`, comme l'écrit `link_tag()` de `phil/url-bundle`, peint le `svg` de son icône dans la couleur
+  de la marque, avec un halo là où la marque seule tombe sous 3:1 sur la surface, et dans la couleur du texte en
+  couleurs forcées. Décoratif : le texte du lien garde sa couleur. Copiée dans `dist/social.css`.
+- `css/layers/base.css` : l'élément `time`, sans classe, prend des chiffres tabulaires : ses chiffres gardent leur
+  largeur quand un script le réécrit dans le fuseau du lecteur, comme le fait la recette `Time` de `phil/ux-kit-bundle`.
+- `css/layers/components.css` : un bouton marqué `aria-busy="true"` montre l'indicateur de chargement d'`isLoading` sans
+  classe, comme l'écrit la recette `Button` de `phil/ux-kit-bundle`.
+- `css/tokens/palette.css` : les tons `15` et `99` de `brand`, `red`, `green`, `amber`, `blue` et `violet`, que seul
+  `neutral` avait : chaque teinte a treize tons.
+
+### Modifié
+
+- `css/layers/components.css` : l'accordéon est habillé par `data-slot="accordion"`, ses `details` séparés par des
+  filets, comme l'écrit la recette `Accordion` de `phil/ux-kit-bundle`, sous `:where()` ; `isAccordion`,
+  `isAccordionItem`, `isAccordionTrigger` et `isAccordionContent` habillent de même, sans spécificité non plus, pour le
+  balisage écrit à la main.
+- `css/layers/components.css` : l'alerte est habillée par `data-slot="alert"` et ses parties par `alert-title`,
+  `alert-description` et `alert-action`, sous `:where()` ; une icône placée en premier se met dans une colonne sans
+  classe, là où `hasIcon` le faisait. `isAlert`, `isAlertTitle`, `isAlertDescription` et `isAlertAction` habillent de
+  même le balisage écrit à la main, en attendant qu'il passe par la recette `Alert`.
+- `css/layers/base.css` : un `select` sans `multiple` ni `size` devient la liste de choix personnalisable là où le
+  navigateur lit `appearance: base-select` : son bouton se lit comme un champ, sa liste `::picker(select)` comme un
+  panneau en relief, ses options à la hauteur d'une cible tactile, la choisie en graisse moyenne avec sa coche
+  `::checkmark` dans la marque, son `::picker-icon` retourné pendant qu'elle est ouverte. Les touches, la recherche
+  par frappe et les rôles restent ceux du navigateur ; ailleurs, le `select` natif.
+- `css/layers/components.css` : la petite liste de choix se lit dans `data-slot="select"` et `data-size="sm"`, sous
+  `:where()`, comme l'écrit la recette `Select` de `phil/ux-kit-bundle`.
+
+### Retiré
+
+- `css/layers/components.css` : les classes de la liste de choix faite d'une bulle, `isSelectTrigger`,
+  `isSelectValue`, `isSelectIcon`, `isSelectContent`, `isSelectViewport`, `isSelectScroll`, `isSelectGroup`,
+  `isSelectLabel`, `isSelectItem`, `isSelectItemText`, `isSelectIndicator` et `isSelectSeparator` : la recette
+  `Select` est maintenant le `select` natif, habillé par la couche de base.
 
 ## 0.7.0-alpha - 2026-12-18
 

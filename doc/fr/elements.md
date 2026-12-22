@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c4a3d2ac0f67e2153a424202a53f71f2fb7a4360a60cc2f56e1de43fced123a3 -->
+<!-- phil-dev source-sha256=b348052fca3b044f1cd39f4d21dc14d53643dfe8911366a0f1feaa8a52a71df5 -->
 # Éléments
 
 La couche de base, `phil.base`, habille les éléments HTML sans classe.
@@ -21,6 +21,7 @@ La couche de base, `phil.base`, habille les éléments HTML sans classe.
 | `mark` | La teinte d'avertissement |
 | `dt`, `dd` | Un terme en graisse moyenne, sa description alignée sur lui |
 | `kbd`, `abbr[title]` | Une touche sur la surface surélevée ; un soulignement pointillé |
+| `time` | Des chiffres tabulaires : ils gardent leur largeur quand un script le réécrit |
 | `[hidden]` | Caché, quel que soit l'affichage qu'une classe définit ; `until-found` est laissé au navigateur |
 
 ## Formulaires
@@ -32,6 +33,7 @@ La couche de base, `phil.base`, habille les éléments HTML sans classe.
 | Les champs de texte, `date`, `search` et leurs semblables, `select`, `textarea` | Pleine largeur, la hauteur d'une cible tactile (2.75rem), la bordure neutre forte, 3:1 sur la surface |
 | `::placeholder` | La couleur du texte atténué |
 | `checkbox`, `radio`, `range`, `date`, les sélecteurs | Les contrôles du navigateur, dans la marque par `accent-color` et dans le schéma par `color-scheme` ; une case à cocher ou un bouton radio fait 24 pixels CSS |
+| `select` sans `multiple` ni `size` | La liste de choix native personnalisable là où le navigateur lit `appearance: base-select` : son bouton se lit comme un champ, sa liste (`::picker(select)`) comme un panneau en relief aux options du thème, sa coche (`::checkmark`) dans la marque ; les touches, la recherche par frappe et les rôles restent ceux du navigateur. Ailleurs, et en zone de liste, le `select` natif |
 | `color`, `file` | Une pastille encadrée ; `::file-selector-button` en bouton discret |
 | `:user-valid` | La bordure de succès |
 | `:user-invalid`, `[aria-invalid="true"]` | La bordure de danger, doublée pour ne pas reposer sur la couleur seule |
@@ -149,7 +151,7 @@ la liste.
 | `isGallery` | le `ul` qu'il contient | `list` |
 | `isFieldError` | le `ul` qu'il est ou qu'il contient, qui hérite de l'absence de puces | `list` |
 | `isChartLegend` | un `ul` | `list`, ou `aria-hidden="true"` quand un tableau porte les mêmes données |
-| `isDropdownMenu` | un `ul` de liens, ou un menu | `list` ; `menu` autour de `menuitem`, `listbox` sous `isSelectContent` |
+| `isDropdownMenu` | un `ul` de liens, ou un menu | `list` ; `menu` autour de `menuitem` |
 | `isTree`, `isTreeGroup` | un `ul` | `tree`, `group` |
 
 Les listes d'un `nav` gardent leur sémantique sans rôle. Les erreurs que Symfony écrit sous un champ, un `ul` nu que la

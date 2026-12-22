@@ -32,7 +32,7 @@ final class StylesheetTest extends TestCase
         'isBadge', 'isButtonGroup', 'isCard', 'isEmptyState', 'isTabs', 'isAlert', 'isSheet', 'isSwitch', 'isTooltip',
         'isPagination', 'isCarousel', 'isSpinner', 'isSkeleton', 'isAvatar', 'isSeparator', 'isBreadcrumb',
         'isAccordion', 'isDropdown', 'isStepper', 'isActivityCalendar', 'isLink', 'isCardHeader', 'isCardFooter',
-        'isDialog', 'isDialogClose', 'isSheetClose', 'isTabList', 'isTab', 'isTabPanel', 'isSelectTrigger', 'isSelectItem',
+        'isDialog', 'isDialogClose', 'isSheetClose', 'isTabList', 'isTab', 'isTabPanel',
         'isDropdownItem', 'isAccordionItem', 'isAlertTitle', 'isAvatarImage', 'isBreadcrumbItem', 'isPaginationLink',
         'isTable', 'isTableRow', 'isCarouselFrame', 'isCarouselViewport', 'isTooltipWrapper',
         'isCopyButton', 'isAnimatedButton', 'hasShine', 'hasLift', 'hasArrow', 'isStepperItem', 'isStepperLabel', 'isActivityCalendarDay',
@@ -136,9 +136,24 @@ final class StylesheetTest extends TestCase
         $css = $this->read('layers/base.css');
         $selectors = (string) preg_replace('/\{[^{}]*\}/', '{}', (string) preg_replace('#/\*.*?\*/#s', '', $css));
 
-        foreach (['fieldset', 'legend', 'label', 'select', 'textarea', 'button', 'table', 'caption', 'dialog', '::backdrop', 'details', 'summary', 'nav', 'progress', 'meter', '[popover]', 'kbd', 'abbr', '[type="checkbox"]', '[type="radio"]', '[type="range"]', '[type="file"]', '[type="color"]', ':disabled', ':user-valid', ':user-invalid', '[aria-invalid="true"]', '[aria-current]'] as $selector) {
+        foreach (['fieldset', 'legend', 'label', 'select', 'textarea', 'button', 'table', 'caption', 'dialog', '::backdrop', 'details', 'summary', 'nav', 'progress', 'meter', '[popover]', 'kbd', 'abbr', 'time', '[type="checkbox"]', '[type="radio"]', '[type="range"]', '[type="file"]', '[type="color"]', ':disabled', ':user-valid', ':user-invalid', '[aria-invalid="true"]', '[aria-current]'] as $selector) {
             self::assertStringContainsString($selector, $selectors, $selector);
         }
+    }
+
+    public function testTheBaseDressesTheCustomizableSelectButLeavesAListBoxNative(): void
+    {
+        $css = $this->read('layers/base.css');
+        self::assertSame(1, preg_match('/@supports \(appearance: base-select\) \{(.*?)\n\}/s', $css, $block));
+
+        self::assertStringContainsString("select:not([multiple], [size]),\n    select:not([multiple], [size])::picker(select) {\n        appearance: base-select;", $block[1]);
+
+        foreach (['::picker-icon', ':open::picker-icon', 'option::checkmark', 'option:checked', 'option:disabled'] as $part) {
+            self::assertStringContainsString('select:not([multiple], [size])'.(str_starts_with($part, 'option') ? ' ' : '').$part, $block[1], $part);
+        }
+
+        self::assertStringNotContainsString('.isSelect', $this->read('layers/components.css'));
+        self::assertStringContainsString(':where([data-slot="select"][data-size="sm"])', $this->read('layers/components.css'));
     }
 
     public function testTheBaseDressesTheMarkupOfSymfonyForms(): void
@@ -159,12 +174,20 @@ final class StylesheetTest extends TestCase
         }
     }
 
-    public function testTheSheetStandsAloneAndNeverReadsTheMarkersOfTheRecipes(): void
+    /**
+     * The sheet reads a part by its `data-slot` only under `:where()`, at no specificity, so that a site overrides it
+     * without a fight (the semantic CSS of 2026-11-24, point 10); never another marker of the recipes.
+     */
+    public function testTheSheetReadsTheSlotsOfTheRecipesOnlyUnderWhere(): void
     {
         foreach ($this->files() as $file) {
             $css = (string) preg_replace('#/\*.*?\*/#s', '', $this->read($file));
+            preg_match_all('/^.*data-slot.*$/m', $css, $lines);
 
-            self::assertStringNotContainsString('data-slot', $css, $file);
+            foreach ($lines[0] as $line) {
+                self::assertStringStartsWith(':where(', trim($line), $file.': '.$line);
+            }
+
             self::assertStringNotContainsString('data-side', $css, $file);
         }
     }
@@ -186,7 +209,7 @@ final class StylesheetTest extends TestCase
             $css = (string) preg_replace('#/\*.*?\*/#s', '', $this->read($path));
 
             self::assertDoesNotMatchRegularExpression('/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/', $css, $path);
-            self::assertDoesNotMatchRegularExpression('/var\(--phil-(?:neutral|brand|red|green|amber|blue|violet)-\d/', $css, $path);
+            self::assertDoesNotMatchRegularExpression('/var\(--phil-(?:[a-z]+-\d{2}\b|social-)/', $css, $path);
             self::assertDoesNotMatchRegularExpression('/font-size:\s*[\d.]+px/', $css, $path);
         }
     }
@@ -221,6 +244,8 @@ final class StylesheetTest extends TestCase
     }
 
     /**
+     * The sheets of phil-ux.css, without those a site imports on demand: the families and the colours of the brands.
+     *
      * @return list<string>
      */
     private function files(): array
@@ -229,7 +254,10 @@ final class StylesheetTest extends TestCase
         self::assertIsArray($files);
         sort($files);
 
-        return array_map(static fn (string $path): string => substr($path, \strlen(self::CSS)), $files);
+        return array_values(array_filter(
+            array_map(static fn (string $path): string => substr($path, \strlen(self::CSS)), $files),
+            static fn (string $file): bool => !str_starts_with($file, 'families/') && 'social.css' !== $file,
+        ));
     }
 
     /**

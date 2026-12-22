@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e1c8120f9d6efb8c46b3c405ee3d32bf5c66ce606e7964cded3a1fe7ae1881b6 -->
+<!-- phil-dev source-sha256=ec3b6c7a080dcc3a6a803d52b12d5f22d75873df26da659cc0f072a6f4ea33fe -->
 # Composants
 
 Ce que la base sans classe ne peut pas deviner, dans la couche `phil.components`, et les utilitaires, en tout dernier.
@@ -40,8 +40,8 @@ contour rouge.
 | `isLink` | Ni remplissage ni bordure, souligné dans la couleur des liens ; sur une pastille aussi |
 | `isDanger` | La tonalité de danger, pour ce qui détruit |
 | `isSmall`, `isLarge` | Un contrôle de 2rem ou de 3.25rem ; le défaut est la cible tactile de 2.75rem |
-| `isLoading` | Un indicateur de chargement par-dessus le contenu, qui garde sa place ; pas de pointeur. Sur toute boîte positionnée, les boutons cachant leur libellé |
-| `hasIcon` | Dimensionne un `svg` ou une `img` enfant à 1.25em ; sur un `isAlert`, le met dans une colonne à lui |
+| `isLoading` | Un indicateur de chargement par-dessus le contenu, qui garde sa place ; pas de pointeur. Sur toute boîte positionnée, les boutons cachant leur libellé ; un bouton marqué `aria-busy="true"` le prend sans classe |
+| `hasIcon` | Dimensionne un `svg` ou une `img` enfant à 1.25em |
 | `isIconOnly` | Un bouton carré, son nom dans `aria-label` |
 
 `aria-pressed="true"` et `aria-current` font passer un bouton au remplissage discret avec une bordure forte, quelle que
@@ -58,12 +58,16 @@ au-dessus de ses voisins ; `isVertical` les empile. `isButtonGroupText` est du t
 bordure. Sa couleur et celle de sa bordure sont `--phil-badge-color`, posée par une classe, ou la couleur de son
 `data-color`, lue par un `attr()` typé là où le navigateur en lit un, Chromium 133 et suivants : aucun attribut `style`.
 
-`isAlert` : un avis dans la page, discret, avec un filet fort sur son côté de début et des liens dans sa propre couleur.
-Le gabarit lui donne le `role` dont il a besoin, `status` ou `alert`. `isLoud` le rend plein ; `hasIcon` met une icône
-dans une colonne.
+Une alerte, `data-slot="alert"` : un avis dans la page, discret, avec un filet fort sur son côté de début et des liens
+dans sa propre couleur ; ses parties sont `data-slot="alert-title"`, `"alert-description"` et `"alert-action"`, toutes
+sous `:where()`, pour qu'un site les surcharge sans lutte. Une classe de tonalité la colore, `isLoud` la rend pleine,
+et une icône placée en premier se met dans une colonne à elle, sans classe. Son `role` est celui de la page : aucun
+pour un avis rendu avec la page, `status` pour un avis écrit plus tard, `alert` seulement pour un avis urgent.
+`isAlert`, `isAlertTitle`, `isAlertDescription` et `isAlertAction` habillent de même le balisage écrit à la main, en
+attendant qu'il passe par la recette `Alert` du kit PHIL UX.
 
 ```html
-<div class="isAlert isWarning hasIcon" role="status">
+<div data-slot="alert" class="isWarning">
     <svg aria-hidden="true">…</svg>
     <p>The payment is late.</p>
 </div>
@@ -128,8 +132,8 @@ sans puces](elements.md#les-listes-sans-puces)).
 
 ## Accordéons
 
-`isAccordion` contient des `details` qui se lisent comme un tout, séparés par des filets. Un `name` partagé entre eux en
-garde un seul ouvert à la fois, nativement.
+Un élément marqué `data-slot="accordion"`, ou `isAccordion`, contient des `details` qui se lisent comme un tout,
+séparés par des filets. Un `name` partagé entre eux en garde un seul ouvert à la fois, nativement.
 
 ## Parcours dans les pages
 
@@ -447,7 +451,7 @@ remplit sa cellule.
 ## Les parties des composants
 
 Chaque partie d'un composant a sa classe, pour qu'une page écrite à la main et les recettes du kit PHIL UX se lisent de
-la même façon. Aucune de ces règles ne regarde un attribut de données des recettes.
+la même façon ; l'alerte, plus haut, est habillée d'abord par son `data-slot`, comme le seront les autres composants.
 
 | Composant | Parties |
 |---|---|
@@ -456,13 +460,13 @@ la même façon. Aucune de ces règles ne regarde un attribut de données des re
 | Carte | `isCardHeader`, `isCardBody`, `isCardTitle`, `isCardDescription`, `isCardFooter`, `isCardAction` au bout de l'en-tête ; `isSmall` sur la carte les resserre |
 | État vide | `isEmptyHeader`, `isEmptyMedia`, `isEmptyTitle`, `isEmptyDescription`, `isEmptyContent` |
 | Onglets | `isTabList`, `isTab`, `isTabPanel` ; sur le panneau, `isCurrent` dit lequel s'affiche tant qu'un script n'a pas encore tourné ; `isVertical` sur le `isTabs` |
-| Accordéon | `isAccordionItem`, `isAccordionTrigger`, `isAccordionContent` |
+| Accordéon | `isAccordionItem`, `isAccordionTrigger`, `isAccordionContent`, ou les `data-slot` `accordion-item`, `accordion-trigger` et `accordion-content` |
 | Dialogue | `hasDialog` garde dans la ligne ce qui l'ouvre ; `isDialog`, `isDialogHeader`, `isDialogTitle`, `isDialogDescription`, `isDialogFooter`, `isDialogClose` dans le coin |
 | Panneau latéral | `isSheetHeader`, `isSheetTitle`, `isSheetDescription`, `isSheetFooter`, `isSheetClose` |
 | Bulle | `hasPopover` garde dans la ligne ce qui l'ouvre ; `isPopover` est le panneau |
 | Infobulle | `isTooltipWrapper`, la bulle nue qui contient le `isTooltip` ; `isTooltipArrow`, dessinée sur le bord qui fait face au déclencheur une fois que le contrôleur a écrit `isTop`, `isBottom`, `isStart` ou `isEnd` sur la bulle |
 | Menu déroulant | `isDropdownItem` avec `isDanger` ou `isInset`, `isDropdownIndicator`, `isDropdownLabel`, `isDropdownSeparator`, `isDropdownGroup`, `isDropdownShortcut`, `isDropdownSub`, `isDropdownSubIcon` |
-| Liste de choix | `isSelectContent`, sur un `isDropdownMenu` ; `isSelectTrigger`, `isSelectValue`, `isSelectIcon`, `isSelectViewport`, `isSelectScroll`, `isSelectGroup`, `isSelectLabel`, `isSelectItem`, `isSelectItemText`, `isSelectIndicator`, `isSelectSeparator` |
+| Liste de choix | Aucune classe : la couche de base habille le `select` ; le `data-slot` `select` avec `data-size="sm"` prend la petite taille |
 | Fil d'Ariane | `isBreadcrumbList`, `isBreadcrumbItem`, `isBreadcrumbLink`, `isBreadcrumbPage`, `isBreadcrumbEllipsis` ; `isBreadcrumbSeparator`, un élément qui remplace le séparateur dessiné |
 | Pagination | `isPaginationList`, `isPaginationItem`, `isPaginationLink`, `isPaginationEllipsis` |
 | Carrousel à boutons | `isCarouselFrame` autour de `isCarouselViewport`, qui défile, `isCarouselTrack` et `isCarouselSlide` ; `isCarouselPrevious`, `isCarouselNext`, `isCarouselToggle` ; `isVertical`, `hasCenteredSlides` ou `hasEndSlides` sur le cadre |

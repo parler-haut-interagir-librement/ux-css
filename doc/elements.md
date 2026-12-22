@@ -20,6 +20,7 @@ The base layer, `phil.base`, dresses the HTML elements without a class.
 | `mark` | The warning tint |
 | `dt`, `dd` | A medium term, its description flush with it |
 | `kbd`, `abbr[title]` | A key on the raised surface; a dotted underline |
+| `time` | Tabular figures: its digits keep their width when a script writes it again |
 | `[hidden]` | Hidden, whatever display a class sets; `until-found` is left to the browser |
 
 ## Forms
@@ -31,6 +32,7 @@ The base layer, `phil.base`, dresses the HTML elements without a class.
 | Text inputs, `date`, `search` and the like, `select`, `textarea` | Full width, the height of a touch target (2.75rem), the loud neutral border, 3:1 on the surface |
 | `::placeholder` | The muted text colour |
 | `checkbox`, `radio`, `range`, `date`, the pickers | The browser's own controls, in the brand through `accent-color` and the scheme through `color-scheme`; a check box or a radio is 24 CSS pixels |
+| `select` without `multiple` or `size` | The customizable select where the browser supports `appearance: base-select`: its button reads as a field, its list (`::picker(select)`) as a raised panel with the theme's options, its check mark (`::checkmark`) in the brand; the keys, the typeahead and the roles stay the browser's. Elsewhere, and as a list box, the native select |
 | `color`, `file` | A framed swatch; `::file-selector-button` as a quiet button |
 | `:user-valid` | The success border |
 | `:user-invalid`, `[aria-invalid="true"]` | The danger border, doubled so that it does not lean on colour alone |
@@ -146,7 +148,7 @@ role on it: `role="list"`, redundant in the other browsers and harmless there, o
 | `isGallery` | the `ul` it holds | `list` |
 | `isFieldError` | the `ul` it is or holds, its bullets inherited | `list` |
 | `isChartLegend` | a `ul` | `list`, or `aria-hidden="true"` when a table carries the same data |
-| `isDropdownMenu` | a `ul` of links, or a menu | `list`; `menu` around `menuitem`, `listbox` under `isSelectContent` |
+| `isDropdownMenu` | a `ul` of links, or a menu | `list`; `menu` around `menuitem` |
 | `isTree`, `isTreeGroup` | a `ul` | `tree`, `group` |
 
 The lists of a `nav` keep their semantics without a role. The errors Symfony writes under a field, a plain `ul` the

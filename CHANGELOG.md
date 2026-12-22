@@ -6,6 +6,51 @@ All notable changes to `phil/ux-css` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.8.0-alpha - 2026-12-22
+
+### Added
+
+- `css/families/`: 25 more families, one sheet each, which a site imports on demand — the families of Tailwind CSS but
+  the six the palette already has, which keep their hues, and `brown`, `camo`, `choco`, `jungle` and `sand` of Open
+  Props. Each has the thirteen tones of the palette, numbered by their OKLCH lightness, within sRGB, and keeps the
+  contrast rule with the palette and every other family; the hue and chroma follow its source, credited in the sheet
+  (MIT License). Copied to `dist/families/` by `bin/build.php`.
+- `css/social.css`: the colours of the brands, `--phil-social-<kind>` for each international kind of address of
+  `phil/url`, after Open Props, Simple Icons for Instagram (`#FF0069`), and the guidelines of each platform; an element
+  marked `data-url-type`, as `link_tag()` of `phil/url-bundle` writes it, paints the `svg` of its icon in the colour of
+  the brand, with a halo where the brand alone falls below 3:1 on the surface, and in the colour of text in forced
+  colours. Decorative: the text of the link keeps its colour. Copied to `dist/social.css`.
+- `css/layers/base.css`: the `time` element, without a class, takes tabular figures: its digits keep their width when a
+  script writes it again in the reader's zone, as the `Time` recipe of `phil/ux-kit-bundle` does.
+- `css/layers/components.css`: a button marked `aria-busy="true"` shows the spinner of `isLoading` with no class, as the
+  `Button` recipe of `phil/ux-kit-bundle` writes it.
+- `css/tokens/palette.css`: tones `15` and `99` of `brand`, `red`, `green`, `amber`, `blue` and `violet`, which only
+  `neutral` had: every hue has thirteen tones.
+
+### Changed
+
+- `css/layers/components.css`: the accordion is dressed by `data-slot="accordion"`, its `details` ruled off from each
+  other, as the `Accordion` recipe of `phil/ux-kit-bundle` writes it, under `:where()`; `isAccordion`,
+  `isAccordionItem`, `isAccordionTrigger` and `isAccordionContent` dress the same, at no specificity either, for markup
+  written by hand.
+- `css/layers/components.css`: the alert is dressed by `data-slot="alert"` and its parts by `alert-title`,
+  `alert-description` and `alert-action`, under `:where()`; an icon first in it lies in a column with no class, where
+  `hasIcon` did it. `isAlert`, `isAlertTitle`, `isAlertDescription` and `isAlertAction` dress the same, for markup
+  written by hand until it uses the `Alert` recipe.
+- `css/layers/base.css`: a `select` without `multiple` or `size` is the customizable select where the browser supports
+  `appearance: base-select`: its button reads as a field, its list `::picker(select)` as a raised panel, its options
+  at touch-target height, the selected one in medium weight with its `::checkmark` in the brand, its `::picker-icon`
+  turned while it is open. The keys, the typeahead and the roles stay the browser's; elsewhere, the native select.
+- `css/layers/components.css`: the small select is read from `data-slot="select"` and `data-size="sm"` under
+  `:where()`, as the `Select` recipe of `phil/ux-kit-bundle` writes it.
+
+### Removed
+
+- `css/layers/components.css`: the classes of the select made of a popover, `isSelectTrigger`, `isSelectValue`,
+  `isSelectIcon`, `isSelectContent`, `isSelectViewport`, `isSelectScroll`, `isSelectGroup`, `isSelectLabel`,
+  `isSelectItem`, `isSelectItemText`, `isSelectIndicator` and `isSelectSeparator`: the `Select` recipe is now the
+  native select, dressed by the base layer.
+
 ## 0.7.0-alpha - 2026-12-18
 
 ### Added

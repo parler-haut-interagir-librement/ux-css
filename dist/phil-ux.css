@@ -36,6 +36,7 @@
 
         --phil-brand-05: oklch(0.05 0.014 195);
         --phil-brand-10: oklch(0.10 0.016 195);
+        --phil-brand-15: oklch(0.15 0.023 195);
         --phil-brand-20: oklch(0.20 0.029 195);
         --phil-brand-30: oklch(0.30 0.044 195);
         --phil-brand-40: oklch(0.40 0.058 195);
@@ -45,9 +46,11 @@
         --phil-brand-80: oklch(0.80 0.116 195);
         --phil-brand-90: oklch(0.90 0.120 195);
         --phil-brand-95: oklch(0.95 0.064 195);
+        --phil-brand-99: oklch(0.99 0.013 195);
 
         --phil-red-05: oklch(0.05 0.028 25);
         --phil-red-10: oklch(0.10 0.037 25);
+        --phil-red-15: oklch(0.15 0.054 25);
         --phil-red-20: oklch(0.20 0.070 25);
         --phil-red-30: oklch(0.30 0.104 25);
         --phil-red-40: oklch(0.40 0.138 25);
@@ -57,9 +60,11 @@
         --phil-red-80: oklch(0.80 0.097 25);
         --phil-red-90: oklch(0.90 0.044 25);
         --phil-red-95: oklch(0.95 0.021 25);
+        --phil-red-99: oklch(0.99 0.004 25);
 
         --phil-green-05: oklch(0.05 0.022 150);
         --phil-green-10: oklch(0.10 0.026 150);
+        --phil-green-15: oklch(0.15 0.037 150);
         --phil-green-20: oklch(0.20 0.047 150);
         --phil-green-30: oklch(0.30 0.071 150);
         --phil-green-40: oklch(0.40 0.094 150);
@@ -69,9 +74,11 @@
         --phil-green-80: oklch(0.80 0.150 150);
         --phil-green-90: oklch(0.90 0.150 150);
         --phil-green-95: oklch(0.95 0.071 150);
+        --phil-green-99: oklch(0.99 0.014 150);
 
         --phil-amber-05: oklch(0.05 0.038 70);
         --phil-amber-10: oklch(0.10 0.021 70);
+        --phil-amber-15: oklch(0.15 0.029 70);
         --phil-amber-20: oklch(0.20 0.037 70);
         --phil-amber-30: oklch(0.30 0.056 70);
         --phil-amber-40: oklch(0.40 0.074 70);
@@ -81,9 +88,11 @@
         --phil-amber-80: oklch(0.80 0.138 70);
         --phil-amber-90: oklch(0.90 0.064 70);
         --phil-amber-95: oklch(0.95 0.031 70);
+        --phil-amber-99: oklch(0.99 0.006 70);
 
         --phil-blue-05: oklch(0.05 0.041 255);
         --phil-blue-10: oklch(0.10 0.032 255);
+        --phil-blue-15: oklch(0.15 0.045 255);
         --phil-blue-20: oklch(0.20 0.057 255);
         --phil-blue-30: oklch(0.30 0.084 255);
         --phil-blue-40: oklch(0.40 0.112 255);
@@ -93,9 +102,11 @@
         --phil-blue-80: oklch(0.80 0.087 255);
         --phil-blue-90: oklch(0.90 0.042 255);
         --phil-blue-95: oklch(0.95 0.021 255);
+        --phil-blue-99: oklch(0.99 0.004 255);
 
         --phil-violet-05: oklch(0.05 0.033 300);
         --phil-violet-10: oklch(0.10 0.048 300);
+        --phil-violet-15: oklch(0.15 0.070 300);
         --phil-violet-20: oklch(0.20 0.092 300);
         --phil-violet-30: oklch(0.30 0.136 300);
         --phil-violet-40: oklch(0.40 0.180 300);
@@ -105,6 +116,7 @@
         --phil-violet-80: oklch(0.80 0.101 300);
         --phil-violet-90: oklch(0.90 0.048 300);
         --phil-violet-95: oklch(0.95 0.024 300);
+        --phil-violet-99: oklch(0.99 0.005 300);
     }
 }
 @layer phil.colors {
@@ -496,6 +508,11 @@
         cursor: help;
     }
 
+    /* A moment: its digits keep their width, so the line does not shift when a script writes it again. */
+    time {
+        font-variant-numeric: tabular-nums;
+    }
+
     /* An important declaration of this first layer wins over every later one: `hidden` hides, whatever the display a
        class sets. `until-found` is left to the browser, which needs the box. */
     [hidden]:not([hidden="until-found"]) {
@@ -572,6 +589,68 @@
 
     select[multiple] {
         padding-block: var(--phil-space-2xs);
+    }
+
+    /*
+     * The customizable select: under `appearance: base-select` the browser draws its button and its list in the page, so
+     * they take the theme, while the roles, the keys and the typeahead stay the browser's. A list box (`multiple`, `size`)
+     * keeps the native rendering, and so does a browser without the support.
+     */
+    @supports (appearance: base-select) {
+        select:not([multiple], [size]),
+        select:not([multiple], [size])::picker(select) {
+            appearance: base-select;
+        }
+
+        select:not([multiple], [size]) {
+            display: flex;
+            align-items: center;
+            gap: var(--phil-space-xs);
+        }
+
+        select:not([multiple], [size])::picker-icon {
+            margin-inline-start: auto;
+            color: var(--phil-color-text-muted);
+        }
+
+        select:not([multiple], [size]):open::picker-icon {
+            rotate: 180deg;
+        }
+
+        select:not([multiple], [size])::picker(select) {
+            margin-block: var(--phil-space-2xs);
+            padding: var(--phil-space-2xs);
+            color: var(--phil-color-text);
+            background-color: var(--phil-color-surface);
+            border: var(--phil-border-sm) solid var(--phil-color-border);
+            border-radius: var(--phil-radius-md);
+            box-shadow: var(--phil-shadow-md);
+        }
+
+        select:not([multiple], [size]) option {
+            display: flex;
+            align-items: center;
+            gap: var(--phil-space-xs);
+            min-block-size: var(--phil-control-md);
+            padding-inline: var(--phil-space-sm);
+            border-radius: var(--phil-radius-sm);
+        }
+
+        select:not([multiple], [size]) option:is(:hover, :focus-visible) {
+            background-color: var(--phil-color-neutral-fill-quiet);
+        }
+
+        select:not([multiple], [size]) option:checked {
+            font-weight: var(--phil-weight-medium);
+        }
+
+        select:not([multiple], [size]) option::checkmark {
+            color: var(--phil-color-brand-on-quiet);
+        }
+
+        select:not([multiple], [size]) option:disabled {
+            opacity: var(--phil-opacity-disabled);
+        }
     }
 
     ::placeholder {
@@ -2220,7 +2299,7 @@
      * Buttons take theirs from the base layer.
      */
     .isBadge,
-    .isAlert,
+    :where([data-slot="alert"], .isAlert),
     .isTag,
     .isSecondary,
     .isGhost,
@@ -2287,14 +2366,19 @@
         padding-inline: 0;
     }
 
-    /* Waiting: the content stays in place, so nothing jumps, under a spinner of the colour it would have had. */
-    .isLoading {
+    /*
+     * Waiting: the content stays in place, so nothing jumps, under a spinner of the colour it would have had. A button
+     * says it by `aria-busy`, which the Button recipe writes; anything else by `isLoading`.
+     */
+    .isLoading,
+    :is(button, [role="button"], .isButton)[aria-busy="true"] {
         position: relative;
         cursor: progress;
         pointer-events: none;
     }
 
-    .isLoading::after {
+    .isLoading::after,
+    :is(button, [role="button"], .isButton)[aria-busy="true"]::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -2307,13 +2391,13 @@
         animation: phil-spin var(--phil-duration-loop) linear infinite;
     }
 
-    :is(button, [role="button"], .isButton).isLoading {
+    :is(button, [role="button"], .isButton):is(.isLoading, [aria-busy="true"]) {
         --phil-spinner-color: var(--phil-button-on);
 
         color: transparent;
     }
 
-    :is(button, [role="button"], .isButton).isLoading > * {
+    :is(button, [role="button"], .isButton):is(.isLoading, [aria-busy="true"]) > * {
         visibility: hidden;
     }
 
@@ -2440,8 +2524,13 @@
         text-decoration: underline;
     }
 
-    /* A notice in the page: quiet, a loud rule on its start side. The `role` is the template's: `status` or `alert`. */
-    .isAlert {
+    /*
+     * A notice in the page, dressed by its data-slot: quiet, a loud rule on its start side; its parts by theirs, under
+     * :where() so that a site overrides them without a fight. Its `role` is the page's: none, `status` or `alert`. The
+     * classes isAlert, isAlertTitle, isAlertDescription and isAlertAction dress the same, for markup written by hand until
+     * it uses the component.
+     */
+    :where([data-slot="alert"], .isAlert) {
         margin-block-end: var(--phil-space-md);
         padding: var(--phil-space-md);
         color: var(--phil-tone-on-quiet);
@@ -2451,43 +2540,44 @@
         border-radius: var(--phil-radius-md);
     }
 
-    .isAlert.isLoud {
+    :where([data-slot="alert"], .isAlert).isLoud {
         color: var(--phil-tone-on-loud);
         background-color: var(--phil-tone-fill-loud);
         border-color: transparent;
     }
 
-    .isAlert > :last-child {
+    :where(:is([data-slot="alert"], .isAlert) > :last-child) {
         margin-block-end: 0;
     }
 
-    .isAlert a {
+    :where(:is([data-slot="alert"], .isAlert) a) {
         color: inherit;
     }
 
-    .isAlertTitle {
+    :where([data-slot="alert-title"], .isAlertTitle) {
         margin-block: 0 var(--phil-space-2xs);
     }
 
-    .isAlertDescription > :last-child {
+    :where(:is([data-slot="alert-description"], .isAlertDescription) > :last-child) {
         margin-block-end: 0;
     }
 
-    .isAlertAction {
+    :where([data-slot="alert-action"], .isAlertAction) {
         margin-block-start: var(--phil-space-sm);
     }
 
-    .isAlert.hasIcon {
+    /* An icon first in the notice: the base sees it, no class says so. */
+    :where(:is([data-slot="alert"], .isAlert):has(> :is(svg, img):first-child)) {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
         gap: var(--phil-space-2xs) var(--phil-space-sm);
     }
 
-    .isAlert.hasIcon > :is(svg, img) {
+    :where(:is([data-slot="alert"], .isAlert):has(> :is(svg, img):first-child) > :is(svg, img):first-child) {
         grid-row: span 2;
     }
 
-    .isAlert.hasIcon > :not(svg, img) {
+    :where(:is([data-slot="alert"], .isAlert):has(> :is(svg, img):first-child) > :not(:first-child)) {
         grid-column: 2;
     }
 
@@ -3082,15 +3172,13 @@
         pointer-events: none;
     }
 
-    .isDropdownIndicator,
-    .isSelectIndicator {
+    .isDropdownIndicator {
         flex: none;
         color: var(--phil-color-brand-on-quiet);
     }
 
     /* What names a group of items: small and muted, never an item itself. */
-    .isDropdownLabel,
-    .isSelectLabel {
+    .isDropdownLabel {
         padding-block: var(--phil-space-2xs);
         padding-inline: var(--phil-space-sm);
         font-size: var(--phil-text-sm);
@@ -3098,14 +3186,12 @@
         color: var(--phil-color-text-muted);
     }
 
-    .isDropdownSeparator,
-    .isSelectSeparator {
+    .isDropdownSeparator {
         margin-block: var(--phil-space-2xs);
         border-block-start: var(--phil-border-sm) solid var(--phil-color-border);
     }
 
-    .isDropdownGroup + .isDropdownGroup,
-    .isSelectGroup + .isSelectGroup {
+    .isDropdownGroup + .isDropdownGroup {
         margin-block-start: var(--phil-space-2xs);
         padding-block-start: var(--phil-space-2xs);
         border-block-start: var(--phil-border-sm) solid var(--phil-color-border);
@@ -3126,72 +3212,12 @@
         margin-inline-start: auto;
     }
 
-    /* A select made of a popover: the trigger reads as a field, the items as a list. */
-    .isSelectTrigger {
-        --phil-button-fill: var(--phil-color-surface);
-        --phil-button-fill-hover: var(--phil-color-surface-raised);
-        --phil-button-fill-active: var(--phil-color-surface-raised);
-        --phil-button-on: var(--phil-color-text);
-        --phil-button-border: var(--phil-color-neutral-border-loud);
+    /* The select of the kit, a native select: its small size read from its data-size, without a class. */
+    :where([data-slot="select"][data-size="sm"]) {
+        --phil-control-size: var(--phil-control-sm);
+        --phil-control-padding: var(--phil-space-sm);
 
-        justify-content: space-between;
-        min-inline-size: min(var(--phil-panel-sm), calc(100vw - var(--phil-space-4xl)));
-        font-weight: var(--phil-weight-regular);
-    }
-
-    .isSelectValue {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .isSelectIcon {
-        flex: none;
-        color: var(--phil-color-text-muted);
-    }
-
-    /* The panel scrolls in its viewport alone, so the buttons at its ends stay put. */
-    .isSelectContent {
-        overflow: hidden;
-    }
-
-    .isSelectViewport {
-        max-block-size: min(20rem, calc(100svh - var(--phil-space-4xl)));
-        overflow-y: auto;
-    }
-
-    .isSelectScroll {
-        display: flex;
-        justify-content: center;
-        color: var(--phil-color-text-muted);
-    }
-
-    .isSelectItem {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--phil-space-xs);
-        min-block-size: var(--phil-control-md);
-        padding-inline: var(--phil-space-sm);
-        border-radius: var(--phil-radius-sm);
-        cursor: pointer;
-    }
-
-    .isSelectItem:is(:hover, :focus) {
-        background-color: var(--phil-color-neutral-fill-quiet);
-    }
-
-    .isSelectItem[aria-selected="true"] {
-        font-weight: var(--phil-weight-medium);
-    }
-
-    .isSelectItem[aria-disabled="true"] {
-        opacity: var(--phil-opacity-disabled);
-        pointer-events: none;
-    }
-
-    .isSelectItemText {
-        flex: 1;
+        font-size: var(--phil-text-sm);
     }
 
     /* A menu is laid over what follows, so its disclosure must not clip it. */
@@ -3203,29 +3229,29 @@
         }
     }
 
-    /* A set of disclosures that read as one; a shared `name` on the `details` keeps one open at a time. */
-    .isAccordion {
+    /*
+     * A set of disclosures that read as one, dressed by its data-slot under :where(); a shared `name` on the `details` keeps
+     * one open at a time, natively. The classes isAccordion, isAccordionItem, isAccordionTrigger and isAccordionContent
+     * dress the same, for markup written by hand until it uses the component.
+     */
+    :where([data-slot="accordion"], .isAccordion) {
         margin-block-end: var(--phil-space-md);
         border-block: var(--phil-border-sm) solid var(--phil-color-border);
     }
 
-    .isAccordion > details,
-    .isAccordionItem {
+    :where(:is([data-slot="accordion"], .isAccordion) > details, .isAccordionItem) {
         margin-block-end: 0;
     }
 
-    .isAccordion > details + details,
-    .isAccordionItem + .isAccordionItem {
+    :where(:is([data-slot="accordion"], .isAccordion) > details + details, .isAccordionItem + .isAccordionItem) {
         border-block-start: var(--phil-border-sm) solid var(--phil-color-border);
     }
 
-    .isAccordion > details > summary,
-    .isAccordionTrigger {
+    :where(:is([data-slot="accordion"], .isAccordion) > details > summary, .isAccordionTrigger) {
         padding-block: var(--phil-space-sm);
     }
 
-    .isAccordion > details > :not(summary),
-    .isAccordionContent {
+    :where(:is([data-slot="accordion"], .isAccordion) > details > :not(summary), .isAccordionContent) {
         margin-block: 0 var(--phil-space-sm);
     }
 

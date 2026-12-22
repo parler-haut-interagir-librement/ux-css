@@ -36,8 +36,8 @@ a link or a `summary` the same look. The classes combine: `isDanger isOutline` i
 | `isLink` | No fill and no border, underlined in the colour of links; on a badge too |
 | `isDanger` | The danger tone, for what destroys |
 | `isSmall`, `isLarge` | A control of 2rem or 3.25rem; the default is the touch target of 2.75rem |
-| `isLoading` | A spinner over the content, which keeps its place; no pointer. On any positioned box, buttons hiding their label |
-| `hasIcon` | Sizes a child `svg` or `img` at 1.25em; on an `isAlert`, puts it in a column of its own |
+| `isLoading` | A spinner over the content, which keeps its place; no pointer. On any positioned box, buttons hiding their label; a button marked `aria-busy="true"` takes it with no class |
+| `hasIcon` | Sizes a child `svg` or `img` at 1.25em |
 | `isIconOnly` | A square button, its name in `aria-label` |
 
 `aria-pressed="true"` and `aria-current` turn a button to the quiet fill with a loud border, whatever its look. A hover
@@ -54,11 +54,15 @@ or a press mixes the fill towards the text colour, which raises its contrast wit
 Its colour and that of its border are `--phil-badge-color`, set by a class, or the colour of its `data-color`, read
 through a typed `attr()` where the browser reads one, Chromium 133 and later: no `style` attribute.
 
-`isAlert`: a notice in the page, quiet, with a loud rule on its start side and links in its own colour. The template
-gives it the `role` it needs, `status` or `alert`. `isLoud` makes it solid; `hasIcon` lays an icon in a column.
+An alert, `data-slot="alert"`: a notice in the page, quiet, with a loud rule on its start side and links in its own
+colour; its parts are `data-slot="alert-title"`, `"alert-description"` and `"alert-action"`, all under `:where()`, so
+that a site overrides them without a fight. A tone class colours it, `isLoud` makes it solid, and an icon first in it
+lies in a column of its own, with no class. Its `role` is the page's: none for a notice rendered with the page,
+`status` for one written later, `alert` only for an urgent one. `isAlert`, `isAlertTitle`, `isAlertDescription` and
+`isAlertAction` dress the same, for markup written by hand until it uses the `Alert` recipe of the PHIL UX kit.
 
 ```html
-<div class="isAlert isWarning hasIcon" role="status">
+<div data-slot="alert" class="isWarning">
     <svg aria-hidden="true">…</svg>
     <p>The payment is late.</p>
 </div>
@@ -122,8 +126,8 @@ bullets](elements.md#lists-without-bullets)).
 
 ## Accordions
 
-`isAccordion` holds `details` that read as one, ruled off from each other. A shared `name` on them keeps one open at a
-time, natively.
+An element marked `data-slot="accordion"`, or `isAccordion`, holds `details` that read as one, ruled off from each
+other. A shared `name` on them keeps one open at a time, natively.
 
 ## Paths through the pages
 
@@ -435,7 +439,7 @@ room before the headings, rounded media.
 ## The parts of the components
 
 Every part of a component has its class, so that a page written by hand and the recipes of the PHIL UX kit read the
-same. None of these rules looks at a data attribute of the recipes.
+same; the alert, above, is dressed by its `data-slot` first, as the other components will be.
 
 | Component | Parts |
 |---|---|
@@ -444,13 +448,13 @@ same. None of these rules looks at a data attribute of the recipes.
 | Card | `isCardHeader`, `isCardBody`, `isCardTitle`, `isCardDescription`, `isCardFooter`, `isCardAction` at the end of the header; `isSmall` on the card tightens them |
 | Empty state | `isEmptyHeader`, `isEmptyMedia`, `isEmptyTitle`, `isEmptyDescription`, `isEmptyContent` |
 | Tabs | `isTabList`, `isTab`, `isTabPanel`; on the panel, `isCurrent` says which one shows while a script is yet to run; `isVertical` on the `isTabs` |
-| Accordion | `isAccordionItem`, `isAccordionTrigger`, `isAccordionContent` |
+| Accordion | `isAccordionItem`, `isAccordionTrigger`, `isAccordionContent`, or the `data-slot` `accordion-item`, `accordion-trigger` and `accordion-content` |
 | Dialog | `hasDialog` keeps what opens it in the line; `isDialog`, `isDialogHeader`, `isDialogTitle`, `isDialogDescription`, `isDialogFooter`, `isDialogClose` in the corner |
 | Sheet | `isSheetHeader`, `isSheetTitle`, `isSheetDescription`, `isSheetFooter`, `isSheetClose` |
 | Popover | `hasPopover` keeps what opens it in the line; `isPopover` is the panel |
 | Tooltip | `isTooltipWrapper`, the bare popover that holds the `isTooltip`; `isTooltipArrow`, drawn on the edge facing the trigger once the controller has written `isTop`, `isBottom`, `isStart` or `isEnd` on the bubble |
 | Dropdown menu | `isDropdownItem` with `isDanger` or `isInset`, `isDropdownIndicator`, `isDropdownLabel`, `isDropdownSeparator`, `isDropdownGroup`, `isDropdownShortcut`, `isDropdownSub`, `isDropdownSubIcon` |
-| Select | `isSelectContent`, on an `isDropdownMenu`; `isSelectTrigger`, `isSelectValue`, `isSelectIcon`, `isSelectViewport`, `isSelectScroll`, `isSelectGroup`, `isSelectLabel`, `isSelectItem`, `isSelectItemText`, `isSelectIndicator`, `isSelectSeparator` |
+| Select | No class: the `select` is dressed by the base layer; the `data-slot` `select` with `data-size="sm"` takes the small size |
 | Breadcrumb | `isBreadcrumbList`, `isBreadcrumbItem`, `isBreadcrumbLink`, `isBreadcrumbPage`, `isBreadcrumbEllipsis`; `isBreadcrumbSeparator`, an item that replaces the drawn separator |
 | Pagination | `isPaginationList`, `isPaginationItem`, `isPaginationLink`, `isPaginationEllipsis` |
 | Carousel with buttons | `isCarouselFrame` around `isCarouselViewport`, which scrolls, `isCarouselTrack` and `isCarouselSlide`; `isCarouselPrevious`, `isCarouselNext`, `isCarouselToggle`; `isVertical`, `hasCenteredSlides` or `hasEndSlides` on the frame |
