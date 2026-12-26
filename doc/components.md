@@ -3,6 +3,10 @@
 What the classless base cannot guess, in the `phil.components` layer, and the utilities, last of all. Each class says
 what the element is or has; the recipes of the PHIL UX kit write these names, and only Twig and Stimulus come with them.
 
+A name that starts with `is` or `has` is a class. Any other, such as `tabs` or `date-picker-day`, is a value of
+`data-slot`, which names a component or one of its parts: `<div data-slot="tabs">`. Its rules are under `:where()`, so
+that one class of a site is enough to override them.
+
 ## Tones and sizes
 
 A tone is a class that sets six colours — the fill, the border and the colour on that fill, each quiet or loud — on any
@@ -45,21 +49,22 @@ or a press mixes the fill towards the text colour, which raises its contrast wit
 `--phil-button-fill`, `--phil-button-fill-hover`, `--phil-button-fill-active`, `--phil-button-on` and
 `--phil-button-border` change one button.
 
-`isButtonGroup` joins buttons side by side, sharing their borders, the focused or pressed one above its neighbours;
-`isVertical` stacks them. `isButtonGroupText` is plain text among them, at their height.
+`button-group` joins buttons side by side, sharing their borders, the focused or pressed one above its neighbours;
+`isVertical` stacks them. `button-group-text` is plain text among them, at their height.
 
 ## Badges and alerts
 
 `isBadge`: a short status, neutral and quiet by default; `isLoud` makes it solid and `isOutline` keeps only its border.
 Its colour and that of its border are `--phil-badge-color`, set by a class, or the colour of its `data-color`, read
-through a typed `attr()` where the browser reads one, Chromium 133 and later: no `style` attribute.
+through a typed `attr()` where the browser reads one, Chromium 133 and later: no `style` attribute. The colour of
+`data-color` keeps its hue, darkened in the light scheme or lightened in the dark one as far as its text needs to reach
+4.5:1; that of the class is used as written.
 
 An alert, `data-slot="alert"`: a notice in the page, quiet, with a loud rule on its start side and links in its own
 colour; its parts are `data-slot="alert-title"`, `"alert-description"` and `"alert-action"`, all under `:where()`, so
 that a site overrides them without a fight. A tone class colours it, `isLoud` makes it solid, and an icon first in it
 lies in a column of its own, with no class. Its `role` is the page's: none for a notice rendered with the page,
-`status` for one written later, `alert` only for an urgent one. `isAlert`, `isAlertTitle`, `isAlertDescription` and
-`isAlertAction` dress the same, for markup written by hand until it uses the `Alert` recipe of the PHIL UX kit.
+`status` for one written later, `alert` only for an urgent one.
 
 ```html
 <div data-slot="alert" class="isWarning">
@@ -84,15 +89,16 @@ focus ring follows `:focus`, not only `:focus-visible`, which a browser may leav
 
 ## Cards and empty states
 
-`isCard`: a surface with a border and a shadow. Its `isCardMedia` image takes the ratio of `--phil-card-media-ratio`
-(4 / 3), its `isCardBody` the space left, its `isCardTitle` the title, and a direct `header` and `footer` are ruled off.
-An `isCardLink` covers the whole card and moves the focus ring to it.
+An `article` is a card, a surface with a border and a shadow; `isCard` makes one of a `section`, an `aside` or an `li`.
+Its `isCardMedia` image takes the ratio of `--phil-card-media-ratio` (4 / 3), its `data-slot="card-content"` the space
+left, and a direct `header` and `footer` of a Card or an `isCard` are ruled off. An `isCardLink` covers the whole card
+and moves the focus ring to it.
 
-`isEmptyState`: a dashed frame, a title and what to do about it, centred.
+`empty`: a dashed frame, a title and what to do about it, centred.
 
 ## Tabs
 
-`isTabs` holds an element of `role="tablist"`, its `role="tab"` buttons and `role="tabpanel"` panels; `aria-selected`
+`tabs` holds an element of `role="tablist"`, its `role="tab"` buttons and `role="tabpanel"` panels; `aria-selected`
 marks the tab, and the bar scrolls when it does not fit. The keyboard is the controller's.
 
 ## Sheets
@@ -102,79 +108,103 @@ sliding in where the browser can animate the top layer. `--phil-dialog-size` is 
 
 ## Switches
 
-`isSwitch`, or `role="switch"` alone, on an `input type="checkbox"`: a track and a thumb, in the brand when checked,
-following the writing direction and repainted under forced colours.
+An `input type="checkbox"` of `role="switch"`: a track and a thumb, in the brand when checked, following the writing
+direction and repainted under forced colours.
 
 ## Tooltips
 
-`isTooltip`: the bubble, inverted. As a `popover`, a controller places it. Inside a `hasTooltip` box it shows on hover
-and on focus without JavaScript; dismissing it with Escape takes the controller.
+`tooltip-content`: the bubble, inverted. In a `popover` that is a `tooltip-wrapper`, a controller shows it and the
+stylesheet places it (see [Panels placed against a button](#panels-placed-against-a-button)). Inside a `hasTooltip` box
+it shows on hover and on focus without JavaScript; dismissing it with Escape takes the controller.
 
 ## Menus
 
-`isDropdown`, on a `details` or a wrapper, holds an `isDropdownMenu` that opens under its button, or a `popover` that a
-controller places. Its links, buttons and `role="menuitem"` are full-width targets; an `hr` separates them. A list of
-links takes `role="list"`, a menu of `role="menuitem"` the role `menu` (see [Lists without
-bullets](elements.md#lists-without-bullets)).
+`dropdown-menu`, on a `details` or a wrapper, holds a `dropdown-menu-content` that opens under its button, or a
+`popover` [placed against it](#panels-placed-against-a-button). Its links, buttons and `role="menuitem"` are full-width
+targets; an `hr` separates them. A list of links takes `role="list"`, a menu of `role="menuitem"` the role `menu` (see
+[Lists without bullets](elements.md#lists-without-bullets)).
 
 ```html
-<details class="isDropdown">
+<details data-slot="dropdown-menu">
     <summary class="isButton isSecondary">Actions</summary>
-    <ul role="list" class="isDropdownMenu"><li><a href="/edit">Edit</a></li></ul>
+    <ul role="list" data-slot="dropdown-menu-content"><li><a href="/edit">Edit</a></li></ul>
 </details>
+```
+
+## Panels placed against a button
+
+A `popover-content`, a `dropdown-menu-content`, a `date-picker-panel` or a `tooltip-wrapper` with the attribute
+`popover` stands against what opened it, by anchor positioning alone, and follows it while the page scrolls. The anchor
+is the button that names the panel in `popovertarget`, or the `source` a script gives `showPopover()`.
+
+| Class, on the panel | Where it goes |
+|---|---|
+| none | Under its button; a tooltip, over it; a submenu in a `dropdown-menu-sub`, beside its item |
+| `isTop`, `isBottom` | Over it, under it (`isBottom` for a tooltip) |
+| `isStart`, `isEnd` | Beside it, on the start or the end side of the reading direction |
+| `isAlignedStart`, `isAlignedCenter`, `isAlignedEnd` | Its start edge on that of the button, its middle on the middle, its end edge on the end; not for a tooltip, always in the middle |
+
+A panel with no room where it goes is pushed back into the screen, then goes to the other side; where no side holds it,
+and in a browser without anchor positioning, it lies at the foot of the screen.
+
+```html
+<button type="button" popovertarget="filters">Filters</button>
+<div id="filters" data-slot="popover-content" class="isAlignedStart" popover>…</div>
 ```
 
 ## Accordions
 
-An element marked `data-slot="accordion"`, or `isAccordion`, holds `details` that read as one, ruled off from each
-other. A shared `name` on them keeps one open at a time, natively.
+An element marked `data-slot="accordion"` holds `details` that read as one, ruled off from each other. A shared `name`
+on them keeps one open at a time, natively.
 
 ## Paths through the pages
 
-`isBreadcrumb`, on a `nav` holding a list: a separator between the items, drawn and hidden from screen readers.
+`breadcrumb`, on a `nav` holding a list: a separator between the items, drawn and hidden from screen readers.
 
-`isPagination`, on a `nav` holding a list of links or buttons, each a touch target; `aria-current` marks the page and
+`pagination`, on a `nav` holding a list of links or buttons, each a touch target; `aria-current` marks the page and
 `aria-disabled="true"` a link that leads nowhere.
 
-`isStepper`, on an `ol role="list"`: numbered steps joined by a line, the current one `aria-current="step"`, the
-finished ones `isDone`; they read downwards on a phone. `isStepperItem` and `isStepperLabel` are the parts of a step.
+`stepper`, on an `ol role="list"`: numbered steps joined by a line, the current one `aria-current="step"`, the
+finished ones `isDone`; they read downwards on a phone. `stepper-item` and `stepper-label` are the parts of a step.
 The role keeps the count of the steps in Safari, which drops it with the bullets.
 
 ```html
-<ol role="list" class="isStepper" aria-label="Order">
-    <li class="isStepperItem isDone"><span class="isStepperLabel">Cart</span></li>
-    <li class="isStepperItem" aria-current="step"><span class="isStepperLabel">Delivery</span></li>
-    <li class="isStepperItem"><span class="isStepperLabel">Payment</span></li>
+<ol role="list" data-slot="stepper" aria-label="Order">
+    <li data-slot="stepper-item" class="isDone"><span data-slot="stepper-label">Cart</span></li>
+    <li data-slot="stepper-item" aria-current="step"><span data-slot="stepper-label">Delivery</span></li>
+    <li data-slot="stepper-item"><span data-slot="stepper-label">Payment</span></li>
 </ol>
 ```
 
 ## Waiting and placeholders
 
-`isSpinner`: a ring the size of the text around it; give it `role="status"` and a name. `isSkeleton`: the pulsing place
-of something still loading. Under reduced motion both stand still.
+`spinner`: a ring the size of the text around it; give it `role="status"` and a name. `skeleton`: the pulsing place of
+something still loading. Under reduced motion both stand still.
 
 ## Avatars, separators, carousels
 
-`isAvatar`: a round picture, or initials on the quiet neutral, at the size of a control, so `isSmall` and `isLarge`
+`avatar`: a round picture, or initials on the quiet neutral, at the size of a control, so `isSmall` and `isLarge`
 apply.
 
-`isSeparator`: a rule, on an `hr`, or on both sides of a short label on a `div`; `isVertical` stands up inside a row.
+A separator is an `hr`; `isSeparator`, on a `div`, draws a rule on both sides of a short label. `isVertical` stands
+either up inside a row.
 
 `isCarousel`: slides in a row, snapped, each of width `--phil-carousel-item` (100 %), with `--phil-carousel-gap` between
 them. The template makes it focusable, so the keyboard can scroll it.
 
 ## The activity calendar
 
-`isActivityCalendar`: a cell per day, seven rows, as many columns as there are weeks. Each child says its level with
+`activity-calendar-days`: a cell per day, seven rows, as many columns as there are weeks. Each child says its level with
 `data-level`, from 0 to 4, and its meaning with a title or a label: two levels apart reach 3:1, so the colour never
-stands alone. `isActivityCalendarDay` is a day and `isActivityCalendarBlank` an empty cell before the first one;
-`hasActivityCalendar` holds the calendar and `isActivityLegend`, the five levels between two words.
+stands alone. `activity-calendar-day` is a day and `activity-calendar-blank` an empty cell before the first one;
+`activity-calendar` holds the calendar and `activity-calendar-legend`, the five levels between two words.
 
 ## Tables
 
 `isStriped` stripes the rows of a table, `hasHover` lights the one under the pointer, and `isScrollable` is the box that
-scrolls a table too wide for the page, when a `figure` will not do. The classes assume a table of data with one level
-of column headers, none merged: see [Tables of data](elements.md#tables-of-data).
+scrolls a table too wide for the page, when a `figure` will not do. A selected row, `aria-selected="true"`, keeps its
+own fill among the stripes and under the pointer. The classes assume a table of data with one level of column headers,
+none merged: see [Tables of data](elements.md#tables-of-data).
 
 ## QR codes and highlighted code
 
@@ -240,11 +270,11 @@ animated words are meant to be `aria-hidden`, with the whole headline in an `isV
 
 ## The image
 
-`isImage`: an image of the content as a block, never wider than its container, its height following its width, so
+An `img` needs no class: the base makes it a block, never wider than its container, its height following its width, so
 that the `width` and `height` written on it reserve its space at its ratio before it loads without stretching it
 once the container is narrower.
 
-With it, on the same element, never in a `style` attribute:
+A class on the `img` says the rest, never in a `style` attribute:
 
 | Class | What it does |
 |---|---|
@@ -265,16 +295,15 @@ where an inline `style` would be dropped:
 ```
 
 ```html
-<img class="isImage hasRatio hasFitCover isHeroPhoto" src="/hall.jpg" alt="The hall" width="1500" height="1000">
+<img class="hasRatio hasFitCover isHeroPhoto" src="/hall.jpg" alt="The hall" width="1500" height="1000">
 ```
 
-Under a caption, `isCredit`, `isLicense` and `isCreation` each take a line of their own: who made the image, its
-license, and how it was made.
+Each `small` of a caption takes a line of its own: who made the image, its license, and how it was made.
 
 ```html
 <figure>
-    <img class="isImage" src="/bridge.jpg" alt="A bridge" width="800" height="600">
-    <figcaption>The bridge at dusk<small class="isCredit">Photo: Ana Lima</small><small class="isLicense"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></small></figcaption>
+    <img src="/bridge.jpg" alt="A bridge" width="800" height="600">
+    <figcaption>The bridge at dusk<small>Photo: Ana Lima</small><small><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></small></figcaption>
 </figure>
 ```
 
@@ -288,13 +317,13 @@ a transparent picture once it has loaded: give it to photographs, not to logos.
 loads, as the picture will be, covering its box or, with `hasFitContain`, inside it. The controller sets the background
 through the CSSOM, which a strict Content Security Policy allows, where a `style` attribute would be dropped.
 
-`isDescription`, a disclosure under the image and before its caption, holds its long description; the image is
+A `details` under the image and before its caption holds its long description; the image is
 described by the paragraph inside.
 
 ```html
 <figure>
-    <img class="isImage hasPlaceholderBlue" src="/chart.png" alt="Visits by month" width="800" height="600" aria-describedby="visits-description">
-    <details class="isDescription"><summary>Description</summary><p id="visits-description">Visits rose from 12 in January to 30 in February.</p></details>
+    <img class="hasPlaceholderBlue" src="/chart.png" alt="Visits by month" width="800" height="600" aria-describedby="visits-description">
+    <details><summary>Description</summary><p id="visits-description">Visits rose from 12 in January to 30 in February.</p></details>
 </figure>
 ```
 
@@ -304,7 +333,7 @@ under both.
 
 ```html
 <figure class="hasOverlayCaption">
-    <img class="isImage" src="/hall.jpg" alt="The main hall" width="960" height="640">
+    <img src="/hall.jpg" alt="The main hall" width="960" height="640">
     <figcaption>The main hall</figcaption>
 </figure>
 ```
@@ -320,7 +349,7 @@ A frame comes from the tokens, on the image alone, never on its caption, and the
 | `hasPixelated` | Pixel art, enlarged without blurring its pixels, `image-rendering: pixelated` | |
 
 ```html
-<img class="isImage hasToken hasRaised" src="/pawns/knight.png" alt="The knight" width="96" height="96">
+<img class="hasToken hasRaised" src="/pawns/knight.png" alt="The knight" width="96" height="96">
 ```
 
 `hasTransition` names the image in a view transition, so that it moves from one page to the next as one: the name is
@@ -330,7 +359,7 @@ Policy would drop. A name stands once in a page: two images under the same name 
 same name on both pages, on a list and on the page it leads to.
 
 ```html
-<img class="isImage hasTransition" src="/posters/42.jpg" alt="The poster of the festival" width="400" height="600" data-transition="poster-42">
+<img class="hasTransition" src="/posters/42.jpg" alt="The poster of the festival" width="400" height="600" data-transition="poster-42">
 ```
 
 On paper, a figure is never cut between two pages and its caption stays with its image; an image is never taller than
@@ -349,7 +378,7 @@ as many as its own width holds, read by a container query rather than the width 
 ```html
 <div class="isGallery">
     <ul role="list" aria-label="The festival">
-        <li><img class="isImage hasRatio1x1 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600"></li>
+        <li><img class="hasRatio1x1 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600"></li>
     </ul>
 </div>
 ```
@@ -364,7 +393,7 @@ otherwise clip.
 ```html
 <div class="isGallery isDeferred">
     <ul role="list" aria-label="The archive">
-        <li data-width="4" data-height="3"><img class="isImage hasRatio4x3 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600" loading="lazy" fetchpriority="low"></li>
+        <li data-width="4" data-height="3"><img class="hasRatio4x3 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600" loading="lazy" fetchpriority="low"></li>
     </ul>
 </div>
 ```
@@ -378,7 +407,7 @@ the right, and the button at its start stands on the right and points to it.
 ```html
 <div class="isGallery hasLayoutCarousel">
     <ul role="list" aria-label="The strip" tabindex="0" data-previous="Previous" data-next="Next">
-        <li data-marker="The stage"><img class="isImage hasRatio1x1 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600"></li>
+        <li data-marker="The stage"><img class="hasRatio1x1 hasFitCover" src="/stage.jpg" alt="The stage" width="800" height="600"></li>
     </ul>
 </div>
 ```
@@ -392,19 +421,19 @@ a system button.
 
 ## Points over an image
 
-`isHotspots` holds an image and an `isHotspotsList`, each point an `isHotspot` laid over the image at its point, its
-link a pill of `--phil-color-on-veil` text on `--phil-color-veil`, 24 pixels high at least. The place comes from
-`hasHotspotX` and `hasHotspotY` followed by a multiple of five, `hasHotspotX0` to `hasHotspotX100`, which set
-`--phil-hotspot-x` and `--phil-hotspot-y`; where the browser types `attr()`, Chromium 133 and later, the `data-x` and
-`data-y` of the point, percentages without their sign, place it exactly. The place is from the left and from the top,
-the same right to left: the list is laid out left to right, each link reading its words in their own direction. Under
-36rem, the points read as a list under the image.
+`hotspots` holds an image and a `hotspots-list`, each point a `hotspot` laid over the image at its point, its link a
+pill of `--phil-color-on-veil` text on `--phil-color-veil`, 24 pixels high at least. The place comes from `hasHotspotX`
+and `hasHotspotY` followed by a multiple of five, `hasHotspotX0` to `hasHotspotX100`, which set `--phil-hotspot-x` and
+`--phil-hotspot-y`; where the browser types `attr()`, Chromium 133 and later, the `data-x` and `data-y` of the point,
+percentages without their sign, place it exactly. The place is from the left and from the top, the same right to left:
+the list is laid out left to right, each link reading its words in their own direction. Under 36rem, the points read as
+a list under the image.
 
 ```html
-<div class="isHotspots">
-    <img class="isImage" src="/plan.png" alt="The plan of the hall" width="800" height="400">
-    <ul role="list" class="isHotspotsList" aria-label="Rooms">
-        <li class="isHotspot hasHotspotX75 hasHotspotY65" data-x="72.5" data-y="64"><a href="/bar">Bar</a></li>
+<div data-slot="hotspots">
+    <img src="/plan.png" alt="The plan of the hall" width="800" height="400">
+    <ul role="list" data-slot="hotspots-list" aria-label="Rooms">
+        <li data-slot="hotspot" class="hasHotspotX75 hasHotspotY65" data-x="72.5" data-y="64"><a href="/bar">Bar</a></li>
     </ul>
 </div>
 ```
@@ -438,34 +467,34 @@ room before the headings, rounded media.
 
 ## The parts of the components
 
-Every part of a component has its class, so that a page written by hand and the recipes of the PHIL UX kit read the
-same; the alert, above, is dressed by its `data-slot` first, as the other components will be.
+A part is dressed by its element or by its `data-slot`, whichever the table gives, so that a page written by hand and
+the recipes of the PHIL UX kit read the same.
 
 | Component | Parts |
 |---|---|
-| Alert | `isAlertTitle`, `isAlertDescription`, `isAlertAction` |
-| Avatar | `isAvatarImage`, `isAvatarFallback`, `isAvatarBadge`, on the edge of the picture; `isAvatarGroup` overlaps them, `isAvatarGroupCount` counts those left out |
-| Card | `isCardHeader`, `isCardBody`, `isCardTitle`, `isCardDescription`, `isCardFooter`, `isCardAction` at the end of the header; `isSmall` on the card tightens them |
-| Empty state | `isEmptyHeader`, `isEmptyMedia`, `isEmptyTitle`, `isEmptyDescription`, `isEmptyContent` |
-| Tabs | `isTabList`, `isTab`, `isTabPanel`; on the panel, `isCurrent` says which one shows while a script is yet to run; `isVertical` on the `isTabs` |
-| Accordion | `isAccordionItem`, `isAccordionTrigger`, `isAccordionContent`, or the `data-slot` `accordion-item`, `accordion-trigger` and `accordion-content` |
-| Dialog | `hasDialog` keeps what opens it in the line; `isDialog`, `isDialogHeader`, `isDialogTitle`, `isDialogDescription`, `isDialogFooter`, `isDialogClose` in the corner |
-| Sheet | `isSheetHeader`, `isSheetTitle`, `isSheetDescription`, `isSheetFooter`, `isSheetClose` |
-| Popover | `hasPopover` keeps what opens it in the line; `isPopover` is the panel |
-| Tooltip | `isTooltipWrapper`, the bare popover that holds the `isTooltip`; `isTooltipArrow`, drawn on the edge facing the trigger once the controller has written `isTop`, `isBottom`, `isStart` or `isEnd` on the bubble |
-| Dropdown menu | `isDropdownItem` with `isDanger` or `isInset`, `isDropdownIndicator`, `isDropdownLabel`, `isDropdownSeparator`, `isDropdownGroup`, `isDropdownShortcut`, `isDropdownSub`, `isDropdownSubIcon` |
+| Alert | `alert-title`, `alert-description`, `alert-action` |
+| Avatar | `avatar-image`, `avatar-fallback`, `avatar-badge`, on the edge of the picture; `avatar-group` overlaps them, `avatar-group-count` counts those left out |
+| Card | The `data-slot` `card-header`, `card-title`, `card-description`, `card-action` at the end of the header, `card-content` and `card-footer`; `isSmall` on the card tightens them |
+| Empty state | `empty-header`, `empty-icon`, `empty-title`, `empty-description`, `empty-content` |
+| Tabs | The elements of `role="tablist"`, `role="tab"` and `role="tabpanel"`; on the panel, `isCurrent` says which one shows while a script is yet to run; `isVertical` on the `tabs` |
+| Accordion | `accordion`, its `details`, their `summary` and what follows it |
+| Dialog | A `dialog`; `hasDialog` keeps what opens it in the line; the `data-slot` `dialog-header`, `dialog-title`, `dialog-description` and `dialog-footer`, or the same of `alert-dialog-`; `isDialogClose` in the corner |
+| Sheet | The `data-slot` `sheet-header`, `sheet-title`, `sheet-description` and `sheet-footer`; `isSheetClose` in the corner |
+| Popover | `hasPopover` keeps what opens it in the line; `popover-content` is the panel, with `isTop`, `isStart`, `isEnd`, `isAlignedStart` or `isAlignedEnd` |
+| Tooltip | `tooltip-wrapper`, the bare popover that holds the `tooltip-content`; `tooltip-arrow`, drawn on the edge facing the trigger where the browser has anchors; `isBottom`, `isStart` or `isEnd` on the wrapper, and `--phil-tooltip-offset` for more room |
+| Dropdown menu | `dropdown-menu-item` with `isDanger` or `isInset`, `dropdown-menu-indicator`, `dropdown-menu-label`, `dropdown-menu-separator`, `dropdown-menu-group`, `dropdown-menu-radio-group`, `dropdown-menu-shortcut`, `dropdown-menu-sub` around its `dropdown-menu-sub-content`, `dropdown-menu-sub-icon` |
 | Select | No class: the `select` is dressed by the base layer; the `data-slot` `select` with `data-size="sm"` takes the small size |
-| Breadcrumb | `isBreadcrumbList`, `isBreadcrumbItem`, `isBreadcrumbLink`, `isBreadcrumbPage`, `isBreadcrumbEllipsis`; `isBreadcrumbSeparator`, an item that replaces the drawn separator |
-| Pagination | `isPaginationList`, `isPaginationItem`, `isPaginationLink`, `isPaginationEllipsis` |
-| Carousel with buttons | `isCarouselFrame` around `isCarouselViewport`, which scrolls, `isCarouselTrack` and `isCarouselSlide`; `isCarouselPrevious`, `isCarouselNext`, `isCarouselToggle`; `isVertical`, `hasCenteredSlides` or `hasEndSlides` on the frame |
-| Table | `isTable`, `isTableCaption` under it, `isTableHeader`, `isTableBody`, `isTableFooter`, `isTableRow` lit by `aria-selected`, `isTableHead`, `isTableCell` |
-| Aspect ratio | `isAspectRatio`, its picture or video covering it, kept to the ratio of its class, `hasRatio16x9`, `hasRatio4x3`, `hasRatio3x2`, `hasRatio1x1`, `hasRatio21x9`, `hasRatio3x4`, `hasRatio2x3`, `hasRatio9x16`, or of its `data-ratio-width` and `data-ratio-height` through a typed `attr()` where the browser reads one, else to `--phil-aspect-ratio`, else a square |
-| Collapsible | `isCollapsible`, a `details` without a frame; `isCollapsibleTrigger`, `isCollapsibleContent` |
-| Keys | `isKbdGroup`, the `kbd` elements of one shortcut side by side; each key is dressed by the classless base |
-| Field | `isField`, stacked, or side by side with `isHorizontal`, or with `isResponsive` on a container of 40rem or wider; `isDanger` on it colours the borders of its control; `isFieldLabel`, `isFieldDescription`, `isFieldError`, `isFieldSet`, `isFieldLegend`, `isFieldGroup`, `isFieldContent`, `isFieldTitle`, `isFieldSeparator` with a line on each side of its text |
-| Item | `isItem`, with `isOutline`, `isMuted` or `isSmall`, lit under the pointer when it is a link; `isItemMedia` with `hasIcon` or `hasImage`, `isItemContent`, `isItemTitle`, `isItemDescription`, `isItemActions`, `isItemHeader`, `isItemFooter`, `isItemGroup`, `isItemSeparator` |
-| Scroll area | `isScrollArea`, thin scroll bars, a focus ring when the keyboard scrolls it; `isVertical` or `isHorizontal` keeps it to one axis |
-| Toggle | `isToggle`, with `isOutline`, `isSmall` or `isLarge`: a label pressed when its `isToggleInput` is checked, its focus ring around it; `isToggleGroup` |
+| Breadcrumb | `breadcrumb-list`, `breadcrumb-item`, `breadcrumb-link`, `breadcrumb-page`, `breadcrumb-ellipsis`; `breadcrumb-separator`, an item that replaces the drawn separator |
+| Pagination | `pagination-content`, `pagination-item`, `pagination-link`, `pagination-ellipsis` |
+| Carousel with buttons | `carousel` around `carousel-content`, which scrolls, `carousel-track` and `carousel-item`; `carousel-previous`, `carousel-next`, `carousel-toggle`; `isVertical`, `hasCenteredSlides` or `hasEndSlides` on the frame |
+| Table | Its elements, no class: `data-slot="table"` on the `table` puts the caption under it, centres the cells and closes the last row without a rule; `aria-selected="true"` gives any `tr` the quiet fill of the brand and its loud border, at 3:1 |
+| Aspect ratio | `aspect-ratio`, its picture or video covering it, kept to the ratio of its class, `hasRatio16x9`, `hasRatio4x3`, `hasRatio3x2`, `hasRatio1x1`, `hasRatio21x9`, `hasRatio3x4`, `hasRatio2x3`, `hasRatio9x16`, or of its `data-ratio-width` and `data-ratio-height` through a typed `attr()` where the browser reads one, else to `--phil-aspect-ratio`, else a square |
+| Collapsible | A `details`; the `data-slot` `collapsible-trigger` keeps its summary as wide as its words, `collapsible-content` spaces what it opens |
+| Keys | `kbd-group`, the `kbd` elements of one shortcut side by side; each key is dressed by the classless base |
+| Field | `field`, stacked, or side by side with `isHorizontal`, or with `isResponsive` on a container of 40rem or wider; `isDanger` on it colours the borders of its control; `field-label`, `field-description`, `field-error`, `field-set`, `field-legend`, `field-group`, `field-content`, `field-title`, `field-separator` with a line on each side of its text |
+| Item | `item`, with `isOutline`, `isMuted` or `isSmall`, lit under the pointer when it is a link; `item-media` with `hasIcon` or `hasImage`, `item-content`, `item-title`, `item-description`, `item-actions`, `item-header`, `item-footer`, `item-group`, `item-separator` |
+| Scroll area | `scroll-area`, thin scroll bars, a focus ring when the keyboard scrolls it; `isVertical` or `isHorizontal` keeps it to one axis |
+| Toggle | `toggle`, with `isOutline`, `isSmall` or `isLarge`: a label pressed when its `toggle-input` is checked, with the loud border of the brand, its focus ring around it; `toggle-group`, whose toggles are each a `toggle-group-item` |
 | Radio group | `isRadioGroup`, each radio button beside its label; in a row that wraps with `isHorizontal` |
 | Sign-in and sign-up | `isLoginForm`, `isSignupForm`, on an `isCard` of a reading width, the submit button across it; `isLoginFormForgot` |
 
@@ -477,32 +506,42 @@ same; the alert, above, is dressed by its `data-slot` first, as the other compon
 | `isSkipLink` | Hidden until it has the focus: the link past the navigation |
 | `isMuted` | The muted text colour |
 | `isGrow` | Grows to take the space left in a flex container |
+| `isTruncate` | Cuts the text after two lines; `hasThreeLines`, `hasFourLines` and `hasFiveLines` keep more, `--phil-truncate-lines` any number. The cut goes while a link inside has the focus, and on paper |
+| `isBillboard` | On the wrapper of a line of text: the size of its child follows the width it has, up to `--phil-billboard-size` |
+| `isLift` | Raised under the pointer or with the focus; the shadow alone under reduced motion |
+| `isAttention` | Beats once when it enters the page; with `hasShake`, it shakes once |
+| `isEnter` | Fades in and rises once when it enters the page |
+
+A text cut by `isTruncate` must stay within reach whole, in a `details` or on the page it links to: a `title` alone is
+read neither by touch nor by the keyboard. None of these classes moves anything under reduced motion, where the element
+is there at once. An animation says nothing to a screen reader: what `isAttention` points at is also written.
 
 ## Recipes of the kit of its own
 
-Each recipe writes one of these classes on each of its parts.
+Each recipe writes one of these names on each of its parts.
 
-| Recipe | Classes |
+| Recipe | Classes and `data-slot` |
 |---|---|
 | Copy button | `isCopyButton`, `isCopyButtonTrigger` |
 | Celebration | `isCelebration`, `isCelebrationSound`, the button of its sounds, pressed while they are on and left out on paper, `isCelebrationMessage`, `isCelebrationCanvas`, laid over the page without taking a click and never drawn under reduced motion |
-| Seasonal decor | `isSeasonalDecor`, which takes no room; `isSeasonalDecorCanvas`, laid over the page without taking a click; `isSeasonalDecorPoppy`, fixed in a lower corner; `isSeasonalDecorClose`, the button that closes it, in the other; `isSeasonalEgg`, an egg of the hunt, a target of 2.75rem; `isSeasonalDecorCounter`, hidden while empty |
-| Podium | `isPodium`, `isPodiumPlaces`, `isPodiumPlace` with `data-place` from 1 to 3, the second, the first and the third side by side; `isPodiumName`, `isPodiumScore`, `isPodiumStep`, its height by place; `isPodiumMessage`. `data-state="waiting"` holds the steps and the names below, `rising` raises them, the third first, only without reduced motion |
-| Scratch card | `isScratchCard`, `isScratchCardPrize`, `isScratchCardCover`, the canvas over the prize, scratched without scrolling; `isScratchCardButton`, `isScratchCardMessage`, hidden while empty |
+| Seasonal decor | `seasonal-decor`, which takes no room; `seasonal-decor-canvas`, laid over the page without taking a click; `seasonal-decor-poppy`, fixed in a lower corner; `seasonal-decor-close`, the button that closes it, in the other; `seasonal-decor-egg`, an egg of the hunt, a target of 2.75rem; `seasonal-decor-counter`, hidden while empty |
+| Podium | `podium`, `podium-places`, `podium-place` with `data-place` from 1 to 3, the second, the first and the third side by side; `podium-name`, `podium-score`, `podium-step`, its height by place; `podium-message`. `data-state="waiting"` holds the steps and the names below, `rising` raises them, the third first, only without reduced motion |
+| Scratch card | `scratch-card`, `scratch-card-prize`, `scratch-card-cover`, the canvas over the prize, scratched without scrolling; `scratch-card-button`, `scratch-card-message`, hidden while empty |
 | Animated button | `isAnimatedButton` with `hasShine`, `hasLift` or `hasArrow`; `isAnimatedButtonLabel`, `isAnimatedButtonArrow` |
-| Tree | `isTree`, `isTreeItem`, `isTreeRow`, `isTreeToggle`, `isTreeLabel`, `isTreeGroup` |
-| Rating | `isRating`, with `isReadonly` for the note alone; `isRatingLegend`, `isRatingStars`, `isRatingStar`, with `isFilled` or `isHalf` when read-only; `isRatingIcon`, `isRatingClear` |
-| Number input | `isNumberInput`, `isNumberInputField`, `isNumberInputStep` |
-| File input | `isFileInput`, `isFileInputZone`, with `isDragging` under a drag; `isFileInputField`, `isFileInputLabel`, `isFileInputHint`, `isFileInputList`, `isFileInputItem`, `isFileInputError`, `isFileInputClear` |
-| Tag | `isTag`, on which a tone applies; `isTagLabel`, `isTagRemove` |
-| Relative time | `isRelativeTime` |
-| Progress ring | `isProgressRing`, with `isIndeterminate` without a value; `isProgressRingImage`, `isProgressRingTrack`, `isProgressRingValue`, `isProgressRingText` |
-| Sparkline | `isSparkline`, `isSparklineLine`, `isSparklineArea`, `isSparklineDot` |
-| Chart | `isChart`, `isChartCaption`, `isChartImage`, `isChartGrid`, `isChartAxis`, `isChartTick`, `isChartSeries` and `isChartBar`, `isChartLine`, `isChartLegend`, `isChartSwatch`, `isChartTable`, `isChartData`; `hasChartJs` and `isChartCanvas` around the canvas of Chart.js. Each series, its line and its swatch take a tone — `isPrimary`, `isInfo`, `isSuccess`, `isWarning`, `isDanger`, `isNeutral` — and the line of each tone but `isPrimary` a dash of its own |
-| BeforeAfter | `isBeforeAfter`, `isBeforeAfterAfter`, `isBeforeAfterBefore`, `isBeforeAfterRange`; the cut stands at `--phil-before-after-position` |
-| Colour picker | `isColorPicker`, `isColorPickerWell`, `isColorPickerValue`, `isColorPickerSwatches`, `isColorPickerSwatch` |
-| Date picker | `isDatePicker`, `isDatePickerField`, `isDatePickerTrigger`, `isDatePickerPanel`, `isDatePickerHeader`, `isDatePickerHeading`, `isDatePickerMonth`, `isDatePickerGrid`, `isDatePickerWeekday`, `isDatePickerDay`; with `hasRange`, two fields in `isDatePickerPart` labels and two months in `isDatePickerMonths`, each an `isDatePickerCalendar`, side by side where the panel holds both and stacked where it does not; the days of the range, marked by `data-range` (`start`, `within`, `end`), filled and underlined, the start and the end filled loud and bold |
-| Theme switcher | `isThemeSwitcher`, a `fieldset` without a frame holding an `isToggleGroup` of three `isToggle` labels, light, dark and the system's |
+| Tree | `tree`, `tree-item`, whose `aria-selected="true"` gives its `tree-row` the quiet fill of the brand and its loud border, at 3:1, `tree-toggle`, `tree-label`, `tree-group` |
+| Rating | `rating`, with `isReadonly` for the note alone; `rating-legend`, `rating-stars`, `rating-star`, with `isFilled` or `isHalf` when read-only; `rating-icon`, `rating-clear` |
+| Number input | `number-input`, `number-input-field`, `number-input-step` |
+| File input | `file-input`, `file-input-zone`, with `isDragging` under a drag; `file-input-field`, `file-input-label`, `file-input-hint`, `file-input-list`, `file-input-item`, `file-input-error`, `file-input-clear` |
+| Tag | `tag`, on which a tone applies; `tag-label`, `tag-remove` |
+| Link | On an `a`: `isStandalone`, underlined under the pointer and the focus only; `isWanted`, dashed, a page still to be written |
+| Progress ring | `progress-ring`, with `isIndeterminate` without a value; `progress-ring-image`, `progress-ring-track`, `progress-ring-value`, `progress-ring-text` |
+| Sparkline | `sparkline`, `sparkline-line`, `sparkline-area`, `sparkline-dot` |
+| Chart | `chart`, `chart-caption`, `chart-image`, `chart-grid`, `chart-axis`, `chart-tick`, `chart-series` and `chart-bar`, `chart-line`, `chart-legend`, `chart-swatch`, `chart-table`, `chart-data`. Each series, its line and its swatch take a tone — `isPrimary`, `isInfo`, `isSuccess`, `isWarning`, `isDanger`, `isNeutral` — and the line of each tone but `isPrimary` a dash of its own |
+| BeforeAfter | `before-after`, `before-after-after`, `before-after-before`, `before-after-range`; the cut stands at `--phil-before-after-position` |
+| Colour picker | `color-picker`, `color-picker-well`, `color-picker-value`, `color-picker-swatches`, `color-picker-swatch` |
+| Date picker | `date-picker`, `date-picker-field`, `date-picker-trigger`, `date-picker-panel`, `date-picker-header`, `date-picker-heading`, `date-picker-month`, `date-picker-grid`, `date-picker-weekday`, `date-picker-day`; with `hasRange`, two fields in `date-picker-part` labels and two months in `date-picker-months`, each a `date-picker-calendar`, side by side where the panel holds both and stacked where it does not; the days of the range, marked by `data-range` (`start`, `within`, `end`), filled and underlined, the start and the end filled loud and bold |
+| Theme switcher | `isThemeSwitcher`, a `fieldset` without a frame holding a `toggle-group` of three `toggle` labels, light, dark and the system's |
+| Preview | No class, but the slots `preview`, `preview-bar`, `preview-title`, `preview-stage`, which takes the surface and the text of its own `data-theme`, `preview-frame` and `preview-handle`, a target of 1.5rem |
+| Playground | No class, but the slots `playground`, `playground-controls`, its fields side by side, and `playground-status` |
 | Sticky header | `isStickyHeader`, at the top of the screen while the page scrolls, the scroll padding of the root kept at `--phil-sticky-header-size` so that anchors and the focus stop below it; with `hasHideOnScroll`, slid away by `data-hidden` while the reader scrolls down, at once where motion is reduced |
-| Timeline | `isTimeline`, `isTimelineItem` with its marker and the line to the next one, `isTimelineDate`, `isTimelineContent`; `--phil-timeline-marker` is the size of a marker |
-| Floating label | `hasFloatingLabel`, around a control and its `label`, which sits inside the empty control and moves above it once the control has a value or the focus; the control's placeholder is a single space |
+| Timeline | `timeline`, `timeline-item` with its marker and the line to the next one, `timeline-date`, `timeline-content`; `--phil-timeline-marker` is the size of a marker |

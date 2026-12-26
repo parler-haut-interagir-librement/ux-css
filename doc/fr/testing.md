@@ -1,17 +1,18 @@
-<!-- phil-dev source-sha256=c3e3307de2f09ded7280d9d4864ebf3064d62ee229cd051218959352bbfaad21 -->
+<!-- phil-dev source-sha256=005abc867dba2a24fba9dded4453369df2d827a0367976749f00454a35f9c71f -->
 # Tests
 
 | Domaine | Ce qui est couvert |
 |---|---|
-| `Oklch` | Les façons dont le CSS l'écrit, ce qu'il refuse, la conversion en sRGB linéaire, la gamme et sa tolérance, la luminance écrêtée, le contraste dans les deux sens |
+| `Oklch` | Les façons dont le CSS l'écrit, ce qu'il refuse, la conversion en sRGB linéaire, la gamme et sa tolérance, la luminance écrêtée, le contraste dans les deux sens, un mélange par l'arc le plus court de la teinte, une opacité mêlée en sRGB |
 | `TokenSheet` | La dernière déclaration qui l'emporte, les commentaires, les fichiers, les tons et les rôles trouvés, `var()` avec ses replis, `light-dark()`, quelles que soient leur casse et leurs lignes, une fonction qui n'est pas toute la valeur, l'imbrication comptée dans la limite, les boucles et les noms orphelins |
-| `ContrastRule` | Les paires listées, une paire sous son minimum dans chaque schéma, un jeton qui ne se résout pas, les écarts 40 et 50 de la palette, la gamme |
+| `ContrastRule` | Les paires listées, une paire sous son minimum dans chaque schéma, un jeton qui ne se résout pas, les écarts 40 et 50 de la palette, la gamme, chaque état, avec les parts de la feuille ou celles de phil-ux, une part illisible |
 | `StylesheetBundler` | Chaque import en couche intégré, les autres laissés, un fichier absent, un import hors du dossier de l'entrée, `dist/phil-ux.css` à jour |
 | `Calc` | Les nombres, les longueurs, les durées, `calc()` et ses opérateurs, la priorité et les parenthèses, `var()` suivi et calculé une fois, ce qui n'a pas de valeur, les bornes sur le texte, ses morceaux et la profondeur de `var()` |
 | `DesignTokens` | Chaque type du format, les alias, `light-dark()` et sa valeur sombre, un zéro parmi des longueurs, ce qui est laissé de côté, le préfixe, l'ordre, les noms faits de chiffres en objets, l'arrondi, les jetons de phil-ux, `dist/tokens.json` à jour |
 | Le thème | La règle de contraste sur les jetons du paquet, la numérotation de la palette, la grille de chaque rôle dans les deux schémas, couleurs et dimensions dans des couches séparées, les échelles en tailles de t-shirt et leurs multiplicateurs, les cibles tactiles |
 | Les familles | Une feuille par famille de Tailwind CSS et d'Open Props sauf celles de la palette, treize tons numérotés selon la clarté, la règle de contraste avec la palette et entre elles, la couche `phil.palette`, le crédit de la source, `dist/families/` à jour |
 | Les couleurs des marques | Un jeton par genre d'adresse de `phil/url` sauf le site web, en OKLCH dans sRGB, chacun la couleur hexadécimale écrite à côté, les couleurs d'Open Props gardées, celle d'Instagram d'après Simple Icons, un halo là où une marque tombe sous 3:1 sur une surface, l'icône habillée et jamais le texte, les couleurs forcées, `dist/social.css` à jour |
+| AssetMapper | Chaque feuille de `dist/` compilée par son compilateur CSS en mode strict, comme le fait `asset-map:compile` en production, et laissée telle quelle |
 | Les feuilles de style | Les couches et les imports de l'entrée, chaque `var()` déclaré ou muni d'un repli, chaque classe nommée `isX` ou `hasX` et documentée, une animation seulement là où le mouvement réduit est traité, les éléments et le balisage des formulaires de Symfony habillés, les composants dont le kit dépend, aucune couleur propre ni lecture de la palette dans les couches, les directions logiques, le repli d'impression, les tonalités et les tailles en dernier |
 
 ```sh

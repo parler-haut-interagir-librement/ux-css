@@ -27,7 +27,8 @@
     "require-dev": {
         "ext-dom": "*",
         "ext-libxml": "*",
-        "phpunit/phpunit": "^13.4"
+        "phpunit/phpunit": "^13.4",
+        "symfony/asset-mapper": "^8.2"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -43,7 +44,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.8.x-dev"
+            "dev-main": "0.9.x-dev"
         }
     }
 }

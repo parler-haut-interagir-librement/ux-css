@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fdf686493ec3d3e5d4e7eb1967e8ff506163cf15077ad9c580c52f84274ba816 -->
+<!-- phil-dev source-sha256=a4e096c86fa87623f8d6d56a095de3bd5b2827be79846a0918da1d9f3c9b607b -->
 # Référence
 
 ## Fichiers
@@ -21,30 +21,32 @@
 | `bin/build.php` | Écrit `dist/phil-ux.css` et `dist/tokens.json` à partir de `css/`, et copie les feuilles importées au besoin |
 | `package.json` | Le paquet npm `@phil/ux-css`, son style `dist/phil-ux.css`, et `tokens.json` |
 
-## Classes
+## Classes et `data-slot`
 
-| Famille | Classes |
+Un nom en `is` ou `has` est une classe ; tout autre est une valeur de `data-slot`.
+
+| Famille | Noms |
 |---|---|
 | Tonalités | `isPrimary` `isNeutral` `isDanger` `isSuccess` `isWarning` `isInfo` |
 | Tailles | `isSmall` `isLarge` |
-| Boutons | `isButton` `isSecondary` `isGhost` `isOutline` `isLoading` `hasIcon` `isIconOnly` `isButtonGroup` |
-| État | `isBadge` `isAlert` `isLoud` `isSpinner` `isSkeleton` |
-| Surfaces | `isCard` `isCardMedia` `isCardBody` `isCardTitle` `isCardLink` `isEmptyState` `isSheet` `isStart` `isTop` `isBottom` |
-| Contrôles | `isSwitch` `isTabs` `isDropdown` `isDropdownMenu` `isTooltip` `hasTooltip` `isAccordion` |
-| Parcours | `isBreadcrumb` `isPagination` `isStepper` `isDone` |
-| Contenu | `isAvatar` `isSeparator` `isVertical` `isCarousel` `isActivityCalendar` `isStriped` `hasHover` `isScrollable` `isQrCode` `isQrCodeCaption` |
-| Formulaires | `isField` `isHorizontal` `isResponsive` `isFieldSet` `isToggle` `isToggleInput` `isToggleGroup` `isRadioGroup` `isLoginForm` `isSignupForm` |
-| Listes et boîtes | `isItem` `isItemGroup` `isScrollArea` `isAspectRatio` `isCollapsible` `isKbdGroup` |
-| Graphiques | `isChart` `isChartImage` `isChartSeries` `isChartBar` `isChartLine` `isChartLegend` `isChartTable` `hasChartJs` `isChartCanvas` |
-| Affichage | `isEyebrow` `isHeadline` `isReveal` `isRevealToggle` `isLogo` `isImage` `hasLayoutFixed` `hasLayoutFullWidth` `hasRatio` `hasRatio16x9` `hasRatio4x3` `hasRatio3x2` `hasRatio1x1` `hasRatio21x9` `hasRatio3x4` `hasRatio2x3` `hasRatio9x16` `hasFitCover` `hasFitContain` `hasPositionCenter` `hasPositionTop` `hasPositionBottom` `hasPositionLeft` `hasPositionRight` `isCredit` `isLicense` `isCreation` `isGallery` `isLightbox` `isLightboxTrigger` `isLightboxDialog` `isLightboxClose` `isProse` `isReaction` `isReactionPicker` `isReactionPickerPanel` |
-| Mise en page | `isStack` `isCluster` `isGrid` `isCenter` `isNarrow` `isSplit` `isFullHeight` `isCover` `isCoverBody` `isBleed` `hasEntrance` |
-| Utilitaires | `isVisuallyHidden` `isSkipLink` `isMuted` `isGrow` |
+| Boutons | `isButton` `isSecondary` `isGhost` `isOutline` `isLoading` `hasIcon` `isIconOnly` `button-group` |
+| État | `isBadge` `alert` `isLoud` `spinner` `skeleton` |
+| Surfaces | `isCard` `isCardMedia` `isCardLink` `empty` `isSheet` `isStart` `isTop` `isBottom` |
+| Contrôles | `role="switch"` `tabs` `dropdown-menu` `dropdown-menu-content` `tooltip-content` `hasTooltip` `accordion` |
+| Parcours | `breadcrumb` `pagination` `stepper` `isDone` |
+| Contenu | `avatar` `isSeparator` `isVertical` `isCarousel` `activity-calendar-days` `isStriped` `hasHover` `isScrollable` `isQrCode` `isQrCodeCaption` |
+| Formulaires | `field` `isHorizontal` `isResponsive` `field-set` `toggle` `toggle-input` `toggle-group` `isRadioGroup` `isLoginForm` `isSignupForm` |
+| Listes et boîtes | `item` `item-group` `scroll-area` `aspect-ratio` `kbd-group` |
+| Graphiques | `chart` `chart-image` `chart-series` `chart-bar` `chart-line` `chart-legend` `chart-table` |
+| Affichage | `isEyebrow` `isHeadline` `isReveal` `isRevealToggle` `isLogo` `hasLayoutFixed` `hasLayoutFullWidth` `hasRatio` `hasRatio16x9` `hasRatio4x3` `hasRatio3x2` `hasRatio1x1` `hasRatio21x9` `hasRatio3x4` `hasRatio2x3` `hasRatio9x16` `hasFitCover` `hasFitContain` `hasPositionCenter` `hasPositionTop` `hasPositionBottom` `hasPositionLeft` `hasPositionRight` `isGallery` `isLightbox` `isLightboxTrigger` `isLightboxDialog` `isLightboxClose` `isProse` `isReaction` `isReactionPicker` `isReactionPickerPanel` |
+| Mise en page | `isStack` `isCluster` `isGrid` `isCenter` `isNarrow` `isSplit` `isFullHeight` `isCover` `isCoverBody` `isBleed` `hasEntrance` `isMasonry` `isSection` `isShallow` `isDeep` |
+| Utilitaires | `isVisuallyHidden` `isSkipLink` `isMuted` `isGrow` `isTruncate` `hasThreeLines` `hasFourLines` `hasFiveLines` `isBillboard` `isLift` `isAttention` `hasShake` `isEnter` |
 
 ## Types
 
 | Type | Nature | Rôle |
 |---|---|---|
-| `Phil\UxCss\Color\Oklch` | `final readonly class` | Une couleur OKLCH : lue, convertie, sa gamme, sa luminance, un rapport de contraste |
+| `Phil\UxCss\Color\Oklch` | `final readonly class` | Une couleur OKLCH : lue, convertie, sa gamme, sa luminance, un rapport de contraste, mêlée à une autre ou vue à travers une opacité |
 | `Phil\UxCss\Token\TokenSheet` | `final readonly class` | Les propriétés personnalisées de feuilles de style, résolues dans un schéma |
 | `Phil\UxCss\Token\Tone` | `final readonly class` | Un ton de la palette : teinte, numéro, couleur |
 | `Phil\UxCss\Token\Scheme` | enum | Clair ou sombre, le côté de `light-dark()` lu |
@@ -53,7 +55,8 @@
 | `Phil\UxCss\Token\Quantity` | `final readonly class` | Un nombre et son unité |
 | `Phil\UxCss\Token\CssValue` | `final class`, interne | Les listes, familles de polices et courbes de Bézier cubiques que lit `DesignTokens` |
 | `Phil\UxCss\Contrast\ContrastRule` | `final readonly class` | La règle de contraste, `TEXT` (4.5) et `NON_TEXT` (3.0) |
-| `Phil\UxCss\Contrast\Pair` | `final readonly class` | Un premier plan, un arrière-plan, un minimum |
+| `Phil\UxCss\Contrast\Pair` | `final readonly class` | Un premier plan, un arrière-plan, un minimum, l'état où on les voit |
+| `Phil\UxCss\Contrast\State` | `enum` | `Rest`, `Hover`, `Active`, `Disabled` : la façon dont la feuille peint les deux couleurs |
 | `Phil\UxCss\Contrast\Violation` | `final readonly class` | Une paire sous son minimum, ou un jeton qui ne se résout pas |
 | `Phil\UxCss\Stylesheet\StylesheetBundler` | `final readonly class` | Les imports en couche d'une entrée intégrés |
 | `Phil\UxCss\Exception\UxCssException` | interface | Chaque exception de la librairie |

@@ -1,12 +1,27 @@
-<!-- phil-dev source-sha256=9aa4bd5d3af3c5aa89a5e37400a9a61df537f6aeb5e9e6509a4fb962e0afd0d2 -->
+<!-- phil-dev source-sha256=0497e933d9a915d163cf835ff60f2fdbb39be21d6470fffe2d58d4787a6cbac6 -->
 # Installation
 
 ## Prérequis
 
 | Prérequis | Pourquoi |
 |---|---|
-| Un navigateur de 2024 ou plus récent | Les couches en cascade, `light-dark()`, `oklch()`, `svh` et `dvh`, `text-wrap` |
+| Un navigateur de septembre 2024 ou plus récent | Les couches en cascade, `light-dark()`, `oklch()` et les couleurs relatives, `:has()`, `svh` et `dvh`, `text-wrap` |
 | PHP 8.5 ou plus récent, pour la règle de contraste seulement | Les classes en lecture seule, les constantes typées, `array_all()` |
+
+## Navigateurs
+
+La cible est [Baseline](https://web.dev/baseline) « newly available » : ce que Chrome, Edge, Firefox et Safari courants
+ont tous sert tel quel. Ce que seuls certains ont sert là où la page fonctionne sans. En décembre 2026 :
+
+| Pas encore dans Baseline | Ce que cela ajoute | Ailleurs |
+|---|---|---|
+| `appearance: base-select` | La liste d'un `select` habillée comme la page | Le `select` natif |
+| `interpolate-size` | Un `details` qui s'ouvre à sa hauteur avec une animation | Il s'ouvre d'un coup |
+| Un `attr()` typé | Une couleur, un rapport ou une place lus d'un attribut `data-*` | La valeur de la variante, ou la propriété que pose une classe |
+| `::scroll-marker`, `::scroll-button()` | Les marqueurs et les boutons d'une galerie en carrousel | La rangée défile au toucher, au pointeur et aux flèches |
+| `display: grid-lanes` | Les colonnes d'`isMasonry` remplies sans trou | Une grille, chaque rangée à la hauteur de son plus grand enfant |
+
+Une fonction quitte ce tableau quand Baseline la compte comme « newly available ».
 
 ## Avec AssetMapper
 
@@ -32,6 +47,9 @@ framework:
 ```twig
 <link rel="stylesheet" href="{{ asset('phil-ux/phil-ux.css') }}">
 ```
+
+`asset-map:compile` prend toutes les feuilles de `dist/`, même celles que le site ne lie pas : aucune ne nomme un autre
+fichier, elles se compilent donc en mode strict sans `excluded_patterns`.
 
 Ou depuis npm, par l'importmap :
 

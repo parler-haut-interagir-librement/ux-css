@@ -6,6 +6,82 @@ All notable changes to `phil/ux-css` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.9.0-alpha - 2026-12-26
+
+### Added
+
+- `ContrastRule` checks the states too: the fill of each role mixed towards the text under the pointer and when pressed,
+  the text and the focus ring on a quiet fill. `State` names the state of a `Pair`, at rest by default, or disabled for
+  a pair of the site, and a `Violation` says it. `Oklch::mixedWith()` and `Oklch::over()` compute the colours seen.
+- The target of browsers, Baseline newly available, with a table of what only some browsers have and of what a page does
+  without it.
+- `isStandalone` and `isWanted`, on a link: one that stands alone, and one to a page still to be written.
+- The place of a `popover-content`, a `dropdown-menu-content`, a `date-picker-panel` and a `tooltip-wrapper` with the
+  attribute `popover`, by anchor positioning, against what opened it: `isTop`, `isBottom`, `isStart` and `isEnd` for the
+  side, `isAlignedStart`, `isAlignedCenter` and `isAlignedEnd` along it. With no room there, it is pushed back into the
+  screen, goes to the other side, or lies at the foot of the screen, as it does in a browser without anchors.
+- The base dresses four more elements: `article` as a card, `output` in tabular figures, `[role="group"]` around
+  controls as a row, and `[aria-busy="true"]` under a ring, still usable. The `article` that holds the `h1` is the page
+  itself and takes no frame; an `article` that was bare until now, an answer or a review, gains one.
+- `isSection`, with `isShallow` and `isDeep`, and `isMasonry` among the layout classes; `isTruncate`, `isBillboard`,
+  `isLift`, `isAttention`, with `hasShake`, and `isEnter` among the utilities. None moves anything under reduced motion.
+- The look of the `Preview` and `Playground` recipes of the kit, by their `data-slot`.
+- A page of the custom properties the classes read, each with its default and whether a site sets it.
+
+### Changed
+
+- A checked `toggle` takes the loud border of the brand: its fill alone stood too close to the surface to tell it from
+  one that is off (WCAG 1.4.11).
+- A selected row of a table or `tree-item` takes the loud border of the brand, at 3:1, for the same reason. Every
+  `tree-row` keeps the room of that border, one pixel on each side, so that nothing moves when it is selected.
+- The colour of the `data-color` of a badge keeps its hue but moves its lightness as far as its text needs to reach
+  4.5:1: a dark purple could not be read in the dark scheme, nor a yellow in the light one.
+
+### Removed
+
+- **Break.** `hasFloatingLabel`, `hasChartJs`, `isChartCanvas` and `isRelativeTime`, with the recipes or the markup of the
+  kit that wrote them.
+- **Break.** `[popover][data-placed]`, `--phil-tooltip-arrow-x` and `--phil-tooltip-arrow-y`, which a controller wrote
+  with the place it had computed. The arrow of a tooltip needs its `tooltip-wrapper` and a
+  `data-slot="tooltip-trigger"` in the `hasTooltip` box; the sides are written on the wrapper, no longer on the bubble.
+- **Break.** `isTable`, `isTableHeader`, `isTableBody`, `isTableFooter`, `isTableRow`, `isTableHead`, `isTableCell` and
+  `isTableCaption`: a table is dressed by its elements, and that of the kit by the `data-slot="table"` of the `table`. A
+  selected row is any `tr` with `aria-selected="true"`. The header of a row, in the body, is centred like its cells.
+- **Break.** `isDialog`, `isDialogHeader`, `isDialogTitle`, `isDialogDescription`, `isDialogFooter` and the same of
+  `isSheet`, for the `data-slot` of each part; `isCollapsible`, `isCollapsibleTrigger` and `isCollapsibleContent`, for
+  `details` and theirs; `isCredit`, `isLicense` and `isCreation`, for any `small` of a `figcaption`; `isDescription`,
+  for the `details` of a `figure`. An `hr` needs no `isSeparator`, which stays for a `div` with a label. A `dialog`
+  without a class is as wide as its panel size allows.
+- **Break.** `isImage`: the base already makes a block of every `img`. The classes that go with it stay, on the `img`.
+  In an `aspect-ratio`, a `before-after` or an `isProse`, what the image asks for wins over the box, as before.
+- **Break.** `isCardHeader`, `isCardBody`, `isCardTitle`, `isCardDescription`, `isCardFooter` and `isCardAction`, for
+  the `data-slot` of each part: `card-header`, `card-content`, `card-title`, `card-description`, `card-footer` and
+  `card-action`. `isCard` stays, for a card that is not an `article`.
+- **Break.** The classes of the components of the kit and of their parts, for the `data-slot` the recipes already write:
+  `isAccordion…`, `isActivityCalendar…`, `isActivityLegend`, `hasActivityCalendar`, `isAlert…`, `isAspectRatio`,
+  `isAvatar…`, `isBeforeAfter…`, `isBreadcrumb…`, `isButtonGroup…`, `isCarouselFrame` and its parts, `isChart…`,
+  `isColorPicker…`, `isDatePicker…`, `isDropdown…`, `isEmpty…`, `isField…`, `isFileInput…`, `isHotspot…`, `isItem…`,
+  `isKbdGroup`, `isNumberInput…`, `isPagination…`, `isPodium…`, `isPopover`, `isProgressRing…`, `isRating…`,
+  `isScratchCard…`, `isScrollArea`, `isSeasonal…`, `isSkeleton`, `isSparkline…`, `isSpinner`, `isStepper…`, `isTab…`,
+  `isTag…`, `isTimeline…`, `isToggle…`, `isTooltip…` and `isTree…`; `isSwitch`, for `role="switch"`. The tones, the
+  sizes, the looks, the sides, the states and `isCarousel` stay. The rules read the `data-slot` under `:where()`:
+  nothing changes in the look, and one class of a site overrides them. The [upgrade notes](UPGRADE.md) name the
+  `data-slot` of each class and the steps for a site.
+
+### Fixed
+
+- `dist/social.css` no longer stops `asset-map:compile` in production: its opening comment gave an example of an import,
+  which AssetMapper followed to a file that does not exist. A site that left the sheet out with `excluded_patterns` can
+  drop that setting.
+- A busy button whose label is in an element, as that of `AnimatedButton`, keeps its name for screen readers: the
+  label is hidden by its opacity, no longer by `visibility: hidden`.
+- Where the system forces its colours, what is pressed, current, checked or selected shows again, in the colours of a
+  selection: a button, a toggle, a reaction, a page, a tab, a step, a row of a table or of a tree. `progress` and
+  `meter`, which disappeared, have an edge and a value; the swatches of a colour picker, the legend of a chart and the
+  levels of an activity calendar keep their colours; a busy button hides its label under its ring.
+- A selected row keeps its fill in an `isStriped` table, where every other one took the fill of the stripes, and
+  its colours under the pointer in a `hasHover` one, where the system forces them.
+
 ## 0.8.0-alpha - 2026-12-22
 
 ### Added

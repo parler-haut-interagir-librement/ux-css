@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b348052fca3b044f1cd39f4d21dc14d53643dfe8911366a0f1feaa8a52a71df5 -->
+<!-- phil-dev source-sha256=394063ed4a1ab7cac6d2de5fd80c87dbee9abc09ababc21a1a0a278adbec91a0 -->
 # Éléments
 
 La couche de base, `phil.base`, habille les éléments HTML sans classe.
@@ -14,7 +14,8 @@ La couche de base, `phil.base`, habille les éléments HTML sans classe.
 | `a` | La couleur des liens, un soulignement tiré de la police, plus épais au survol |
 | `:focus-visible` | Un anneau de `--phil-color-focus`, 3:1 sur la surface |
 | `img`, `svg`, `video`, `canvas`, `picture` | Des blocs, jamais plus larges que leur conteneur |
-| `figcaption`, `small` | La petite taille ; les légendes atténuées |
+| `figcaption`, `small` | La petite taille ; les légendes atténuées, chaque `small` y prend sa ligne |
+| `figure > details` | La description longue d'une figure, tout contre elle |
 | `hr` | Un filet de la couleur des bordures |
 | `code`, `kbd`, `samp`, `pre` | La pile à chasse fixe ; `pre` défile sur la surface surélevée |
 | `blockquote` | Un filet de la marque sur son côté de début |
@@ -22,6 +23,10 @@ La couche de base, `phil.base`, habille les éléments HTML sans classe.
 | `dt`, `dd` | Un terme en graisse moyenne, sa description alignée sur lui |
 | `kbd`, `abbr[title]` | Une touche sur la surface surélevée ; un soulignement pointillé |
 | `time` | Des chiffres tabulaires : ils gardent leur largeur quand un script le réécrit |
+| `article` | Une carte : la surface, une bordure, un rayon, une ombre et son espacement. Celui qui contient le `h1` est la page elle-même et ne prend pas de cadre |
+| `output` | Des chiffres tabulaires : une valeur calculée garde sa largeur pendant qu'elle change |
+| `[role="group"]` autour de boutons, d'`input` ou de `select` | Une rangée qui passe à la ligne ; un groupe d'autre chose garde sa disposition |
+| `[aria-busy="true"]` | Un anneau par-dessus la région, qui reste utilisable ; ni `html`, ni `body`, ni un bouton, qui a [le sien](components.md#boutons) |
 | `[hidden]` | Caché, quel que soit l'affichage qu'une classe définit ; `until-found` est laissé au navigateur |
 
 ## Formulaires
@@ -108,11 +113,11 @@ de plusieurs rangées d'en-têtes.
 
 | Éléments | Ce qu'ils reçoivent |
 |---|---|
-| `dialog` | La largeur `--phil-panel-md` ou `--phil-dialog-size`, au plus la hauteur de l'écran, défilant à l'intérieur ; modal ou non |
+| `dialog` | Toute la largeur, au plus `--phil-panel-md` ou `--phil-dialog-size`, au plus la hauteur de l'écran, défilant à l'intérieur ; modal ou non |
 | `dialog > footer` | Ses actions au bout de la ligne |
 | `dialog::backdrop` | `--phil-color-backdrop` |
 | `html:has(dialog:modal)` | Tient la page immobile derrière une fenêtre modale |
-| `[popover]` | Un panneau, centré par le navigateur jusqu'à ce qu'un contrôleur le place et pose `data-placed` |
+| `[popover]` | Un panneau, centré par le navigateur ; ceux des composants se tiennent [contre leur bouton](components.md#les-panneaux-placés-contre-un-bouton) |
 
 Ils apparaissent et disparaissent en fondu là où le navigateur sait animer la couche supérieure.
 
@@ -146,13 +151,13 @@ la liste.
 
 | Composant | Sur | Rôle |
 |---|---|---|
-| `isStepper`, `isTimeline`, `isPodiumPlaces`, `isActivityCalendar` | un `ol` | `list` |
-| `isFileInputList`, `isItemGroup`, `isHotspotsList`, `isCarousel` | un `ul` | `list` |
+| `stepper`, `timeline`, `podium-places`, `activity-calendar-days` | un `ol` | `list` |
+| `file-input-list`, `item-group`, `hotspots-list`, `isCarousel` | un `ul` | `list` |
 | `isGallery` | le `ul` qu'il contient | `list` |
-| `isFieldError` | le `ul` qu'il est ou qu'il contient, qui hérite de l'absence de puces | `list` |
-| `isChartLegend` | un `ul` | `list`, ou `aria-hidden="true"` quand un tableau porte les mêmes données |
-| `isDropdownMenu` | un `ul` de liens, ou un menu | `list` ; `menu` autour de `menuitem` |
-| `isTree`, `isTreeGroup` | un `ul` | `tree`, `group` |
+| `field-error` | le `ul` qu'il est ou qu'il contient, qui hérite de l'absence de puces | `list` |
+| `chart-legend` | un `ul` | `list`, ou `aria-hidden="true"` quand un tableau porte les mêmes données |
+| `dropdown-menu-content`, `dropdown-menu-sub-content` | un `ul` de liens, ou un menu | `list` ; `menu` autour de `menuitem` |
+| `tree`, `tree-group` | un `ul` | `tree`, `group` |
 
 Les listes d'un `nav` gardent leur sémantique sans rôle. Les erreurs que Symfony écrit sous un champ, un `ul` nu que la
 base habille sans puces, n'en portent pas : le thème de formulaire en décide, et une erreur seule perd peu.

@@ -30,8 +30,8 @@ The recipes of the PHIL UX kit for the Symfony UX Toolkit take their look from t
 | Layout | `isStack`, `isCluster`, `isGrid`, `isCenter`, `isNarrow`, `isSplit`, `isFullHeight`, `isCover`, `isBleed`, `hasEntrance` | Implemented |
 | Display components | `isEyebrow`, `isHeadline`, `isReveal` (the clip reveal), `isLogo`, `isProse`, `isReaction`, `isReactionPicker` | Implemented |
 | Tones and sizes | `isPrimary`, `isNeutral`, `isDanger`, `isSuccess`, `isWarning`, `isInfo`, `isSmall`, `isLarge` | Implemented and tested |
-| Button looks | `isButton`, `isSecondary`, `isGhost`, `isOutline`, `isLoading`, `hasIcon`, `isIconOnly`, `isButtonGroup` | Implemented and tested |
-| Interface components | `isBadge`, `isAlert`, `isCard`, `isEmptyState`, `isTabs`, `isSheet`, `isSwitch`, `isTooltip`, `isDropdown`, `isAccordion`, `isBreadcrumb`, `isPagination`, `isStepper`, `isCarousel`, `isSpinner`, `isSkeleton`, `isAvatar`, `isSeparator`, `isActivityCalendar`, `isQrCode`, `isField`, `isItem`, `isToggle`, `isRadioGroup`, `isScrollArea`, `isAspectRatio`, `isCollapsible`, `isKbdGroup`, `isChart`, `isLoginForm`, `isSignupForm` | Implemented and tested |
+| Button looks | `isButton`, `isSecondary`, `isGhost`, `isOutline`, `isLoading`, `hasIcon`, `isIconOnly` | Implemented and tested |
+| Interface components | `isBadge`, `isCard`, `isSheet`, `isCarousel`, `isSeparator`, `isQrCode`, `isRadioGroup`, `isLoginForm`, `isSignupForm`; by their `data-slot`: `alert`, `empty`, `tabs`, `tooltip-content`, `dropdown-menu`, `accordion`, `breadcrumb`, `pagination`, `stepper`, `spinner`, `skeleton`, `avatar`, `activity-calendar-days`, `field`, `item`, `toggle`, `scroll-area`, `aspect-ratio`, `kbd-group`, `chart`, `button-group` | Implemented and tested |
 | Highlighted code, print fallback | The `hl-*` classes in colour roles; `.ujo-print-fallback` shown only on paper | Implemented and tested |
 | Symfony Flex recipe | In the recipes repository of PHIL: maps `dist/` in AssetMapper | Implemented |
 | Utilities | `isVisuallyHidden`, `isSkipLink`, `isMuted`, `isGrow` | Implemented |
@@ -47,9 +47,11 @@ The recipes of the PHIL UX kit for the Symfony UX Toolkit take their look from t
 | [Themes](doc/themes.md) | Light and dark, `data-theme`, a site's overrides. |
 | [Elements](doc/elements.md) | What the classless base dresses, forms and Symfony's markup included. |
 | [Layout](doc/layout.md) | The layout classes. |
+| [Custom properties](doc/custom-properties.md) | What each class reads beside the tokens, its default, and whether a site sets it. |
 | [Components](doc/components.md) | Tones and sizes, buttons, every component, the utilities. |
 | [The contrast rule](doc/contrast.md) | The rule, and how a site checks its overrides with it. |
 | [Extension points](doc/extension-points.md) | What a site changes, and how. |
+| [Upgrade](UPGRADE.md) | From one minor version to the next, what a site changes. |
 | [Testing](doc/testing.md) | How the package is tested. |
 | [Reference](doc/reference.md) | Every file and type of the package. |
 
@@ -75,8 +77,8 @@ The recipes of the PHIL UX kit for the Symfony UX Toolkit take their look from t
 
 ## Requirements
 
-A browser of 2024 or later, for cascade layers, `light-dark()`, `oklch()` and `:user-invalid`; the animation of
-`details` and of the top layer come with the browsers that have them, and the rest works without. PHP 8.5 or later for
+The current browsers: phil-ux aims at what [Baseline](https://web.dev/baseline) calls newly available, and what fewer
+browsers have only adds to a page that works without, as the [installation guide](doc/installation.md) lists. PHP 8.5 or later for
 the contrast rule, with no extension.
 
 ## Contributing
