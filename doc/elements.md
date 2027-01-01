@@ -12,7 +12,7 @@ The base layer, `phil.base`, dresses the HTML elements without a class.
 | `hgroup` | Its children without margins: an eyebrow and its heading read as one |
 | `a` | The link colour, an underline drawn from the font, thicker on hover |
 | `:focus-visible` | A ring of `--phil-color-focus`, 3:1 on the surface |
-| `img`, `svg`, `video`, `canvas`, `picture` | Blocks, never wider than their container |
+| `img`, `svg`, `video`, `canvas`, `picture` | Blocks, never wider than their container; an `svg` directly in a line of text, a link, a heading or a cell stays in the line: give an icon its `width` and `height` |
 | `figcaption`, `small` | The small size; captions muted, each `small` in one on a line of its own |
 | `figure > details` | The long description of a figure, close under it |
 | `hr` | A rule of the border colour |
@@ -111,7 +111,7 @@ rows of headers.
 
 | Elements | What they get |
 |---|---|
-| `dialog` | The whole width, at most `--phil-panel-md` or `--phil-dialog-size`, at most the height of the screen, scrolling inside; modal or not |
+| `dialog` | The whole width, at most `--phil-panel-md` or `--phil-dialog-size`, at most the height of the screen with the bars of a phone's browser shown, in `svh`, scrolling inside; modal or not |
 | `dialog > footer` | Its actions at the end of the line |
 | `dialog::backdrop` | `--phil-color-backdrop` |
 | `html:has(dialog:modal)` | Holds the page still behind a modal |

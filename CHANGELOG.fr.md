@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=23ea7f9fd98919fe15cf0599560add1ce93f3c68b6b67584634207d6219230e2 -->
+<!-- phil-dev source-sha256=b31b0f64ce7fcdc563f0071db68ce1f0e69be3256b9a1abf528a83e5c8ca3c6f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/ux-css` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.9.1-alpha - 2027-01-01
+
+### Modifié
+
+- Les dialogues, l'image de la visionneuse, les panneaux placés contre un bouton et les panneaux du haut ou du bas font
+  au plus la hauteur de l'écran quand les barres du navigateur d'un téléphone sont affichées, en `svh` : ils ne sautent
+  plus pendant que ces barres vont et viennent. Un panneau de côté, haut comme l'écran, garde `dvh`.
+
+### Corrigé
+
+- Une partie de page qui a son propre `data-theme` prend le fond, la couleur du texte et l'accent de son schéma : elle
+  gardait ceux de la page, où son texte atténué pouvait être illisible. Elle peint maintenant un fond :
+  `background: none` le retire.
+- Une page sombre, ou une partie sombre d'une page, s'imprime dans le schéma clair : elle sortait sombre, ou en gris pâle
+  sur blanc quand le navigateur n'imprime pas les fonds.
+- Un `svg` dans une ligne de texte, un lien, un titre ou une cellule reste dans la ligne : il coupait la ligne avant et
+  après lui. Ailleurs, c'est encore un bloc.
+- `package.json` donne la version du paquet : il disait encore 0.5.0.
 
 ## 0.9.0-alpha - 2026-12-26
 

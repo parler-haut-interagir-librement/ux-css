@@ -421,7 +421,7 @@ img.hasTransition {
 
 .isLightboxDialog img {
     inline-size: auto;
-    max-block-size: calc(100dvh - var(--phil-space-4xl));
+    max-block-size: calc(100svh - var(--phil-space-4xl));
     margin-inline: auto;
 }
 
@@ -1602,7 +1602,7 @@ img.hasTransition {
     position: fixed;
     inset-block: auto 0;
     inset-inline: 0;
-    max-block-size: 100dvh;
+    max-block-size: 100svh;
     margin-block: 0;
     margin-inline: auto;
 }
@@ -1732,7 +1732,7 @@ dialog.isSheet:is(.isTop, .isBottom) {
     inline-size: 100%;
     max-inline-size: 100vw;
     block-size: auto;
-    max-block-size: 100dvh;
+    max-block-size: 100svh;
     margin-inline: 0;
     border-inline: 0;
 }
@@ -4354,10 +4354,7 @@ a:where([data-slot="item"]):hover {
     border: 0;
 }
 
-/*
- * An example: its bar, its scene and its code. The scene takes the surface and the colour of the text of its own scheme,
- * without which `data-theme` would leave it those it inherits from the page.
- */
+/* An example: its bar, its scene and its code. */
 :where([data-slot="preview"]) {
     border: var(--phil-border-sm) solid var(--phil-color-border);
     border-radius: var(--phil-radius-md);
